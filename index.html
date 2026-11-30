@@ -194,6 +194,47 @@ body.invideo .app{visibility:hidden}
 .vveil.gold button{background:linear-gradient(135deg,#FFE29A,#E8B54A);color:#3A2600}
 .vveil small{color:var(--muted)}
 
+/* ---------- action labels ---------- */
+.act{display:flex;flex-direction:column;align-items:center;gap:6px}
+.act span{font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.actions{padding-bottom:10px}
+.vhint{display:flex;justify-content:space-between;padding:0 22px;letter-spacing:.04em}
+
+/* ---------- beginner guide ---------- */
+.coach{position:fixed;inset:0;z-index:25;background:rgba(10,3,8,.9);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);display:grid;place-items:center;padding:24px;animation:pop .25s ease-out}
+.cbox{max-width:340px;width:100%;text-align:center}
+.cbox .st{margin-top:4px}
+.cstage{position:relative;height:260px;margin:10px 0 14px}
+.ccard{position:absolute;left:50%;top:6px;width:160px;height:220px;margin-left:-80px;border-radius:20px;background:linear-gradient(135deg,#B5503F,#5E1F14);border:1px solid rgba(255,255,255,.15);display:grid;place-items:center;font:700 3.4rem Fraunces,serif;color:#fff;box-shadow:0 16px 40px rgba(0,0,0,.5);overflow:hidden}
+.ccard.vid{background:linear-gradient(160deg,#7A4E9C,#2B1440)}
+.ccard.back{transform:scale(.92) translateY(14px);opacity:.45;background:linear-gradient(135deg,#2B6C8F,#10304A)}
+.ccard.right{animation:cR 2.4s ease-in-out infinite}
+.ccard.left{animation:cL 2.4s ease-in-out infinite}
+@keyframes cR{0%,18%{transform:none;opacity:1}58%{transform:translateX(120px) rotate(14deg);opacity:1}72%{transform:translateX(170px) rotate(18deg);opacity:0}73%{transform:none;opacity:0}100%{opacity:1}}
+@keyframes cL{0%,18%{transform:none;opacity:1}58%{transform:translateX(-120px) rotate(-14deg);opacity:1}72%{transform:translateX(-170px) rotate(-18deg);opacity:0}73%{transform:none;opacity:0}100%{opacity:1}}
+.cst{position:absolute;top:14px;padding:2px 10px;border:3px solid;border-radius:8px;font:700 1.1rem Fraunces,serif;opacity:0;animation:cS 2.4s infinite}
+.cst.r{left:12px;color:#C9F5DE;transform:rotate(-10deg)}
+.cst.l{right:12px;color:#FFD1C8;transform:rotate(10deg)}
+@keyframes cS{0%,25%{opacity:0}45%,70%{opacity:1}72%,100%{opacity:0}}
+.hand{position:absolute;left:50%;top:150px;margin-left:-18px;font-size:2.6rem;filter:drop-shadow(0 4px 10px rgba(0,0,0,.6))}
+.hand.right{animation:hR 2.4s ease-in-out infinite}
+.hand.left{animation:hL 2.4s ease-in-out infinite}
+@keyframes hR{0%{opacity:0;transform:none}12%,18%{opacity:1;transform:none}58%{opacity:1;transform:translateX(110px)}70%,100%{opacity:0;transform:translateX(110px)}}
+@keyframes hL{0%{opacity:0;transform:none}12%,18%{opacity:1;transform:none}58%{opacity:1;transform:translateX(-110px)}70%,100%{opacity:0;transform:translateX(-110px)}}
+.cbtn{position:absolute;left:50%;top:196px;width:56px;height:56px;margin-left:-28px;border-radius:50%;display:grid;place-items:center;font-size:1.4rem;background:var(--surface);border:2px solid var(--accent);animation:ring 1.6s infinite}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(240,166,140,.7)}100%{box-shadow:0 0 0 18px rgba(240,166,140,0)}}
+.hand.tap{top:214px;margin-left:-6px;animation:hT 1.6s ease-in-out infinite}
+@keyframes hT{0%,100%{transform:translateY(8px)}45%{transform:translateY(-4px) scale(.92)}}
+.ccard.blurme span{filter:blur(10px)}
+.ccard.blurme{animation:bl 3s ease-in-out infinite}
+@keyframes bl{0%,100%{filter:blur(8px)}60%,85%{filter:blur(0)}}
+.clock{position:absolute;left:50%;top:96px;margin-left:-20px;font-size:2.2rem;animation:bl2 3s infinite}
+@keyframes bl2{0%,40%{opacity:1}60%,85%{opacity:0}100%{opacity:1}}
+.cself{position:absolute;right:8px;bottom:8px;width:38px;height:52px;border-radius:8px;border:2px solid rgba(255,255,255,.8);background:linear-gradient(135deg,#3E6B48,#16301D)}
+.cdots{display:flex;justify-content:center;gap:6px;margin:0 0 14px}
+.cdots i{width:7px;height:7px;border-radius:50%;background:var(--line)}
+.cdots i.on{background:var(--accent);width:20px;border-radius:9px}
+
 /* ---------- auth + setup ---------- */
 .orn{display:flex;align-items:center;gap:12px;color:#F27AA0;margin:6px 0 14px;font-size:.9rem;text-shadow:0 0 10px rgba(242,122,160,.8)}
 .orn::before,.orn::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,rgba(242,122,160,.7))}
@@ -323,7 +364,7 @@ img.ph{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
     <button type="button" id="vFlip" aria-label="Flip camera">🔄</button>
     <button type="button" class="vend" id="vEnd" aria-label="End call">✆</button>
   </div>
-  <p class="vhint">← Swipe for next · Swipe right to keep →</p>
+  <p class="vhint"><span>‹ Swipe left · Next</span><span>Keep · Swipe right ›</span></p>
 </div>
 
 <script>
@@ -375,7 +416,7 @@ $('modal').onclick=e=>{if(e.target.id==='modal')closeSheet()};
 
 /* ---------- per-user data ---------- */
 function loadData(){let d=null;try{d=JSON.parse(localStorage.getItem('vow_data_'+me.email)||'null')}catch(e){}
-  data=Object.assign({matches:[],via:{},chats:{},blocked:[],reports:[],sparks:0,gold:null},d||{})}
+  data=Object.assign({matches:[],via:{},chats:{},blocked:[],reports:[],sparks:0,gold:null,tut:{}},d||{})}
 function saveData(){try{localStorage.setItem('vow_data_'+me.email,JSON.stringify(data))}catch(e){}}
 function pool(){
   const s=me.profile.show,g=s==='Women'?'woman':s==='Men'?'man':null;
@@ -387,6 +428,7 @@ function updateCount(){const c=$('cnt');c.hidden=!data.matches.length;c.textCont
 
 /* ---------- tabs ---------- */
 function setTab(t){
+  if(t==='D'&&!data.tut.d)setTimeout(()=>coach(SWIPE_STEPS,()=>{data.tut.d=1;saveData()}),350);
   tab=t;chatId=null;
   ['D','S','M','P'].forEach(k=>$('tab'+k).setAttribute('aria-selected',k===t));
   ({D:renderDiscover,S:renderSpark,M:renderMatches,P:renderProfile})[t]();
@@ -419,8 +461,11 @@ function renderDiscover(){
     $('again').onclick=()=>{buildDeck();renderDiscover()};$('toSpark').onclick=()=>setTab('S');return;
   }
   main.innerHTML=`<div class="deck" id="deck"></div>
-  <div class="actions"><button class="pass" id="bp" aria-label="Pass">✕</button><button class="spk" id="bs" aria-label="Start a live video date">✦</button><button class="like" id="bl" aria-label="Like">♥</button></div>
-  <p class="hint">✦ = live video date right now</p>`;
+  <div class="actions">
+    <div class="act"><button class="pass" id="bp" aria-label="Pass">✕</button><span>Pass</span></div>
+    <div class="act"><button class="spk" id="bs" aria-label="Start a live video date">🎥</button><span>Video date</span></div>
+    <div class="act"><button class="like" id="bl" aria-label="Like">♥</button><span>Like</span></div>
+  </div>`;
   const d=$('deck');
   if(deck[idx+1]){const b=document.createElement('div');b.className='card behind';b.innerHTML=cardHTML(deck[idx+1]);d.appendChild(b)}
   const c=document.createElement('div');c.className='card';c.innerHTML=cardHTML(deck[idx]);d.appendChild(c);
@@ -624,6 +669,7 @@ async function startCam(){
 function stopCam(){if(camStream){camStream.getTracks().forEach(t=>t.stop());camStream=null}const v=$('vSelf');if(v)v.srcObject=null}
 
 function openVideo(mode,p){
+  if(mode==='random'&&!data.tut.v){coach(VIDEO_STEPS,()=>{data.tut.v=1;saveData();openVideo(mode,p)});return}
   stopSpark();closeSheet();
   vc={mode,p:null,phase:'search',caps:[]};
   $('vc').hidden=false;document.body.classList.add('invideo');
@@ -843,10 +889,12 @@ function renderProfile(){
   <div class='intent'><b>Looking for ${p.show==='Women'?'a woman':p.show==='Men'?'a man':'a partner'} aged ${esc(p.ageMin)}–${esc(p.ageMax)}</b>${(p.wants||[]).map(esc).join(', ')}. Faith: ${esc(p.faith||'')}.${p.partnerNote?' “'+esc(p.partnerNote)+'”':''}</div>
   ${isGold()?`<div class='goldcard'><b>✦ VOW Gold</b>${esc(data.gold.plan)} plan · active</div><button class='opt' id='gCancel'>Cancel Gold (demo)</button>`:`<button class='goldbar' id='gbar'>✦ <b>Upgrade to VOW Gold</b> · see everyone clearly</button>`}
   <button class='cta' id='editP'>Edit profile</button>
+  <button class='opt' id='howTo'>👆 How to swipe</button>
   ${data.blocked.length?`<button class='opt' id='unb'>Unblock everyone (${data.blocked.length})</button>`:''}
   <button class='opt danger' id='delA'>Delete my account</button></div></div></div>`;
   $('editP').onclick=()=>startSetup(true);
   if($('gbar'))$('gbar').onclick=()=>openGold();
+  $('howTo').onclick=()=>coach(SWIPE_STEPS.concat(VIDEO_STEPS.slice(0,2)));
   if($('gCancel'))$('gCancel').onclick=()=>{data.gold=null;saveData();updateGoldUI();toast('Gold cancelled.');renderProfile()};
   if($('unb'))$('unb').onclick=()=>{data.blocked=[];saveData();buildDeck();toast('Everyone unblocked.');renderProfile()};
   $('delA').onclick=()=>openSheet(`<h2>Delete account?</h2><p>This permanently removes your profile, photos, matches and chats. It can’t be undone.</p>
@@ -1129,6 +1177,38 @@ function openGold(){
       if(!vc)setTab(tab);
     };
   });
+}
+/* =========================================================
+   BEGINNER GUIDE (animated swipe tutorial)
+   ========================================================= */
+const SWIPE_STEPS=[
+ {a:'right',st:'LIKE',t:'Swipe right to like',d:'Like someone? Drag their card to the right, or tap ♥. If they like you too, it’s a match.'},
+ {a:'left',st:'PASS',t:'Swipe left to pass',d:'Not for you? Drag the card to the left, or tap ✕. They’ll never know.'},
+ {a:'tap',t:'Tap 🎥 for a video date',d:'Want to meet now? Start a live video date with the person on the card.'}];
+const VIDEO_STEPS=[
+ {a:'left',st:'NEXT',v:1,t:'Swipe left for the next person',d:'Not feeling it? Swipe the video to the left, or tap ✕, to meet someone new.'},
+ {a:'right',st:'KEEP',v:1,t:'Swipe right to keep',d:'Like who you’re talking to? Swipe right, or tap ♥. If they keep you too, it’s a match.'},
+ {a:'blur',v:1,t:'Calls start blurred',d:'For your safety, every call starts blurred. Report anyone with ⚑, any time.'}];
+function coach(steps,done){
+  let i=0;const el=document.createElement('div');el.className='coach';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');
+  document.body.appendChild(el);
+  const close=()=>{el.remove();if(done)done()};
+  const draw=()=>{
+    const s=steps[i],last=i===steps.length-1;
+    const stamp=s.st?`<span class="cst ${s.a==='right'?'r':'l'}">${s.st}</span>`:'';
+    const stage=s.a==='tap'
+      ?`<div class="ccard back"></div><div class="ccard still"><span>S</span></div><div class="cbtn">🎥</div><div class="hand tap">👆</div>`
+      :`<div class="ccard back${s.v?' vid':''}"></div><div class="ccard ${s.a==='blur'?'still blurme':s.a}${s.v?' vid':''}"><span>${s.v?'':'S'}</span>${stamp}${s.v?'<i class="cself"></i>':''}</div>${s.a==='blur'?'<div class="clock">🔒</div>':`<div class="hand ${s.a}">👆</div>`}`;
+    el.innerHTML=`<div class="cbox"><p class="kicker">${s.v?'Live video':'How to swipe'} · ${i+1}/${steps.length}</p>
+      <div class="cstage" aria-hidden="true">${stage}</div>
+      <h2 class="st">${s.t}</h2><p class="sub2">${s.d}</p>
+      <div class="cdots">${steps.map((_,k)=>`<i class="${k===i?'on':''}"></i>`).join('')}</div>
+      <div class="row2"><button class="ghost" id="cSkip">Skip</button><button class="cta" id="cNext">${last?(s.v?'Start video':'Start swiping'):'Next'}</button></div></div>`;
+    el.querySelector('#cSkip').onclick=close;
+    el.querySelector('#cNext').onclick=()=>{if(last)close();else{i++;draw()}};
+    el.querySelector('#cNext').focus();
+  };
+  draw();
 }
 initVideoUI();
 (function boot(){
