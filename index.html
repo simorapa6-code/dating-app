@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14060F">
+<meta name="mobile-web-app-capable" content="yes">
+<title>VOW – talk first, fall later</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#14060F; --surface:#261022; --ink:#F8EBF0; --muted:#BE9FB0; --line:#4D2644;
+  --accent:#F0A68C; --accent-ink:#2B0F1A; --like:#FF6B8A; --pass:#BBA9E8; --hot:#FF5C8A;
+  color-scheme:dark;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+html{height:100%}
+*,*::before,*::after{box-sizing:border-box}
+html,body{overscroll-behavior:none;-webkit-tap-highlight-color:transparent}
+body{margin:0;height:100%;background:radial-gradient(75% 55% at 90% 0%,rgba(230,70,115,.42),transparent 62%),radial-gradient(70% 50% at 0% 100%,rgba(150,40,120,.5),transparent 62%),radial-gradient(40% 30% at 50% 55%,rgba(240,166,140,.10),transparent 70%),linear-gradient(165deg,#1E0818 0%,#12050E 55%,#09030A 100%);background-attachment:fixed;color:var(--ink);font-family:"Instrument Sans",system-ui,sans-serif;display:flex;justify-content:center}
+button{touch-action:manipulation;font-family:inherit}
+button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+[hidden]{display:none!important}
+
+/* ---------- shell ---------- */
+.app{width:100%;max-width:440px;height:100%;display:flex;flex-direction:column;padding:0 16px}
+header{display:flex;align-items:baseline;justify-content:space-between;padding:16px 4px 8px}
+h1{font-family:Fraunces,Georgia,serif;font-size:1.9rem;margin:0;font-weight:700;letter-spacing:.28em;background:linear-gradient(100deg,#FFE3D2 0%,#F7A5B8 45%,#FF5C8A 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 10px rgba(255,92,138,.55))}
+.who{display:flex;gap:10px;align-items:center}
+.who span{color:var(--muted);font-size:.85rem}
+.who button{background:none;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:5px 12px;font-size:.8rem;cursor:pointer}
+main{flex:1;min-height:0;display:flex;flex-direction:column}
+nav{display:flex;gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:6px;margin:8px 0 8px;box-shadow:0 -6px 24px rgba(0,0,0,.35)}
+nav button{flex:1;position:relative;display:flex;flex-direction:column;align-items:center;gap:1px;border:0;background:none;color:var(--muted);font-weight:600;font-size:.72rem;padding:7px 4px;border-radius:18px;cursor:pointer}
+nav .ic{font-size:1.25rem;line-height:1}
+nav button[aria-selected="true"]{background:var(--ink);color:var(--bg)}
+nav #tabS[aria-selected="true"]{background:linear-gradient(135deg,#F0A68C,#FF5C8A);color:var(--accent-ink)}
+nav .count{position:absolute;top:2px;right:calc(50% - 30px);background:var(--accent);color:var(--accent-ink);border-radius:999px;padding:0 7px;font-size:.72rem}
+
+/* ---------- discover ---------- */
+.deck{flex:1;position:relative;min-height:0;margin-bottom:12px}
+.card{position:absolute;inset:0;background:var(--surface);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;touch-action:pan-y;user-select:none;cursor:grab;will-change:transform}
+.card.behind{transform:scale(.95) translateY(12px);opacity:.7;pointer-events:none}
+.photo{height:36%;min-height:120px;display:grid;place-items:center;font-family:Fraunces,Georgia,serif;font-size:4.5rem;color:#fff;position:relative}
+.live{position:absolute;left:14px;bottom:12px;font:600 .75rem "Instrument Sans",sans-serif;background:rgba(0,0,0,.45);padding:4px 10px;border-radius:999px;display:flex;gap:6px;align-items:center}
+.live::before{content:"";width:8px;height:8px;border-radius:50%;background:#6CF0A6;box-shadow:0 0 8px #6CF0A6}
+.stamp{position:absolute;top:16px;padding:4px 12px;border:3px solid;border-radius:8px;font:700 1.2rem Fraunces,serif;opacity:0;transform:rotate(-8deg);background:rgba(0,0,0,.15)}
+.stamp.l{left:16px;color:#C9F5DE;border-color:#C9F5DE}
+.stamp.p{right:16px;color:#FFD1C8;border-color:#FFD1C8;transform:rotate(8deg)}
+.info{padding:16px 18px;overflow:auto;flex:1}
+.info h2{margin:0;font-family:Fraunces,Georgia,serif;font-size:1.6rem;font-weight:700}
+.sub{color:var(--muted);margin:2px 0 10px;font-size:.92rem}
+.intent{background:var(--bg);border-left:4px solid var(--accent);border-radius:6px;padding:10px 12px;margin:10px 0;font-size:.92rem;line-height:1.45}
+.intent b{display:block;font-size:.8rem;color:var(--muted);font-weight:600;margin-bottom:2px}
+.bio{line-height:1.5;margin:10px 0;font-size:.95rem}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:.8rem;color:var(--muted)}
+.actions{display:flex;justify-content:center;align-items:center;gap:22px;padding-bottom:6px}
+.actions button{width:64px;height:64px;border-radius:50%;border:2px solid;background:var(--surface);font-size:1.6rem;cursor:pointer;transition:transform .12s}
+.actions button:active{transform:scale(.92)}
+.actions .spk{width:54px;height:54px;font-size:1.3rem;border-color:var(--accent);color:var(--accent);box-shadow:0 0 18px rgba(240,166,140,.35)}
+.pass{border-color:var(--pass);color:var(--pass)}
+.like{border-color:var(--like);color:var(--like)}
+.hint{text-align:center;color:var(--muted);font-size:.75rem;margin:0 0 6px}
+.empty{margin:auto;text-align:center;color:var(--muted);padding:24px;line-height:1.5}
+.empty button{margin-top:12px;background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:10px 20px;font-weight:600;font-size:.95rem;cursor:pointer}
+
+/* ---------- spark (blind live chat) ---------- */
+.spark{overflow:auto;text-align:center;padding:4px 4px 12px}
+.kicker{color:var(--accent);font-weight:600;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;margin:6px 0 0}
+.orb{width:176px;height:176px;border-radius:50%;border:0;margin:22px auto 20px;display:grid;place-content:center;gap:2px;font-weight:700;font-size:1rem;color:var(--accent-ink);background:radial-gradient(circle at 35% 30%,#FFE3D2,#F7A5B8 40%,#FF5C8A 78%);box-shadow:0 0 0 10px rgba(255,92,138,.13),0 0 0 22px rgba(255,92,138,.06),0 0 70px rgba(255,92,138,.6);animation:beat 2.4s ease-in-out infinite;cursor:pointer}
+.orb span{font-size:2.6rem;line-height:1}
+@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+.qcard{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 16px;text-align:left;line-height:1.45;font-family:Fraunces,Georgia,serif;font-size:1.1rem}
+.qcard b{display:block;font:600 .75rem "Instrument Sans",sans-serif;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}
+.steps3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.steps3 div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 6px;font-size:.78rem;color:var(--muted);line-height:1.3}
+.steps3 i{display:block;font-style:normal;font-size:1.3rem;margin-bottom:4px;color:var(--ink)}
+.rules{color:var(--muted);font-size:.8rem;line-height:1.5;margin:10px 0 0;padding:0;list-style:none}
+.radar{position:relative;width:210px;height:210px;margin:40px auto 24px}
+.radar i{position:absolute;inset:0;border-radius:50%;border:2px solid var(--hot);opacity:0;animation:ping 2.4s ease-out infinite}
+.radar i:nth-child(2){animation-delay:.8s}.radar i:nth-child(3){animation-delay:1.6s}
+.radar b{position:absolute;inset:80px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#FF5C8A,#7A1F45);font-size:1.4rem;box-shadow:0 0 30px rgba(255,92,138,.7)}
+@keyframes ping{from{transform:scale(.25);opacity:.95}to{transform:scale(1);opacity:0}}
+.searching{text-align:center;color:var(--muted);line-height:1.5}
+.searching strong{display:block;color:var(--ink);font-family:Fraunces,serif;font-size:1.3rem;margin-bottom:4px}
+.chat{display:flex;flex-direction:column;flex:1;min-height:0}
+.topbar{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.topbar .tt{flex:1;min-width:0}
+.topbar .tt strong{display:block}
+.topbar .tt small{color:var(--muted)}
+.iconbtn{width:40px;height:40px;flex:none;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:1.05rem;cursor:pointer}
+.pillbtn{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:9px 14px;font-weight:600;font-size:.85rem;cursor:pointer}
+.pillbtn.keep{background:linear-gradient(135deg,#F0A68C,#FF5C8A);color:var(--accent-ink);border:0}
+.timer{flex:1;text-align:center;font:700 1.25rem Fraunces,serif;font-variant-numeric:tabular-nums}
+.timer.warn{color:var(--hot);animation:beat 1s ease-in-out infinite}
+.veil{position:relative;height:118px;border-radius:18px;overflow:hidden;border:1px solid var(--line);flex:none}
+.face{position:absolute;inset:-24px;display:grid;place-items:center;font:700 4.4rem Fraunces,serif;color:#fff;transition:filter .7s ease}
+.vlbl{position:absolute;left:10px;right:10px;bottom:10px;background:rgba(10,3,8,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-radius:12px;padding:6px 10px;font-size:.82rem;text-align:left}
+.chem{display:flex;align-items:center;gap:8px;margin:8px 2px 2px;font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.chem div{flex:1;height:6px;background:var(--line);border-radius:9px;overflow:hidden}
+.chem i{display:block;height:100%;width:0;background:linear-gradient(90deg,#F0A68C,#FF5C8A);border-radius:9px;transition:width .5s}
+.msgs{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:6px;padding:8px 2px}
+.b{max-width:80%;padding:9px 13px;border-radius:18px;line-height:1.4;font-size:.95rem;overflow-wrap:anywhere;animation:pop .2s ease-out}
+.b.me{align-self:flex-end;background:linear-gradient(135deg,#F0A68C,#FF5C8A);color:var(--accent-ink);border-bottom-right-radius:6px}
+.b.them{align-self:flex-start;background:var(--surface);border:1px solid var(--line);border-bottom-left-radius:6px}
+.b.sys{align-self:center;color:var(--muted);font-size:.8rem;text-align:center;max-width:92%;padding:4px 8px}
+.b.q{align-self:stretch;max-width:none;background:var(--bg);border-left:4px solid var(--accent);border-radius:8px;font-family:Fraunces,serif}
+@keyframes pop{from{transform:translateY(6px);opacity:0}to{transform:none;opacity:1}}
+.typing{display:flex;gap:4px;padding:6px 14px;align-self:flex-start}
+.typing span{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:dot 1s infinite}
+.typing span:nth-child(2){animation-delay:.15s}.typing span:nth-child(3){animation-delay:.3s}
+@keyframes dot{0%,100%{opacity:.3;transform:none}50%{opacity:1;transform:translateY(-3px)}}
+.composer{display:flex;gap:8px;padding:6px 0 2px}
+.composer input{flex:1;min-width:0;padding:12px 16px;border:1.5px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);font-size:1rem;font-family:inherit}
+.composer button{width:46px;height:46px;flex:none;border-radius:50%;border:0;background:var(--accent);color:var(--accent-ink);font-size:1.1rem;cursor:pointer}
+
+/* ---------- matches ---------- */
+.list{display:flex;flex-direction:column;gap:10px;overflow:auto;padding-bottom:16px}
+.m{display:flex;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px;cursor:pointer;text-align:left;width:100%;font:inherit;color:inherit}
+.av{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 1.2rem Fraunces,serif;flex:none}
+.topbar .av{width:40px;height:40px;font-size:1rem}
+.m p{margin:2px 0 0;font-size:.88rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.m strong{display:block}
+.m>div:last-child{min-width:0;flex:1}
+.mrow{display:flex;gap:8px;align-items:center}.mrow .m{flex:1}
+.callbtn{font-size:1.3rem;flex:none}
+.via{font-size:.7rem;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:0 6px;margin-left:6px;font-weight:600}
+
+/* ---------- sheet / modal / toast ---------- */
+.modal{position:fixed;inset:0;background:rgba(10,3,8,.7);display:none;place-items:center;padding:20px;z-index:20}
+.modal.show{display:grid}
+.sheet{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:26px 22px;text-align:center;max-width:360px;width:100%;max-height:90vh;overflow:auto}
+.sheet h2{font-family:Fraunces,serif;font-size:1.8rem;margin:0 0 6px}
+.sheet p{color:var(--muted);line-height:1.5;margin:0 0 16px}
+.sheet .big{font-size:3rem;margin-bottom:4px}
+.opt{display:block;width:100%;margin:8px 0 0;padding:13px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:600;font-size:.95rem;cursor:pointer}
+.opt.danger{color:#FF9DB0;border-color:#7A2A3F}
+.reasons{display:flex;flex-direction:column;gap:6px;text-align:left;margin-bottom:6px}
+.reasons label{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:12px;cursor:pointer}
+.reasons input{accent-color:var(--accent);width:18px;height:18px}
+.toast{position:fixed;left:50%;bottom:110px;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:600;font-size:.9rem;z-index:30;transition:.25s;pointer-events:none;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- video ---------- */
+.vc{position:fixed;inset:0;z-index:15;background:#000;overflow:hidden}
+.remote{position:absolute;inset:0;overflow:hidden;touch-action:none;user-select:none;background:#0B0309}
+.rface{position:absolute;inset:-50px;display:grid;place-items:center;font:700 10rem Fraunces,Georgia,serif;color:rgba(255,255,255,.92);animation:breathe 6s ease-in-out infinite;transition:filter .8s}
+@keyframes breathe{50%{transform:scale(1.05)}}
+.vsearch{position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:var(--muted)}
+.vveil{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(10,3,8,.6);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);padding:12px 16px;border-radius:16px;text-align:center;font-size:.9rem;display:flex;flex-direction:column;gap:8px;align-items:center}
+.vveil button{background:var(--accent);color:var(--accent-ink);border:0;border-radius:999px;padding:7px 14px;font-weight:600;cursor:pointer}
+.vstamp{position:absolute;top:42%;padding:6px 16px;border:4px solid;border-radius:10px;font:700 2rem Fraunces,serif;opacity:0;z-index:2}
+.vstamp.l{left:20px;color:#FFD1C8;transform:rotate(-10deg)}.vstamp.r{right:20px;color:#C9F5DE;transform:rotate(10deg)}
+.demo{position:absolute;left:12px;top:calc(env(safe-area-inset-top,0px) + 64px);font-size:.7rem;background:rgba(0,0,0,.45);padding:3px 8px;border-radius:999px;color:var(--muted)}
+.self{position:absolute;right:14px;top:calc(env(safe-area-inset-top,0px) + 64px);width:108px;height:148px;border-radius:16px;object-fit:cover;border:2px solid rgba(255,255,255,.75);background:#221019;z-index:3;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+.self.mirror{transform:scaleX(-1)}
+.selfoff{display:grid;place-content:center;text-align:center;font-size:.75rem;color:var(--muted)}
+.vtop{position:absolute;top:0;left:0;right:0;padding:calc(env(safe-area-inset-top,0px) + 12px) 14px 28px;display:flex;align-items:center;gap:10px;background:linear-gradient(rgba(0,0,0,.6),transparent);z-index:4}
+.vname{flex:1;font-size:.9rem}
+.vtimer{font:700 1.1rem Fraunces,serif;font-variant-numeric:tabular-nums}
+.vtimer.warn{color:var(--hot)}
+.vcaps{position:absolute;left:12px;right:12px;bottom:130px;display:flex;flex-direction:column;gap:6px;z-index:4;pointer-events:none}
+.vcaps .b.them{background:rgba(38,16,34,.78);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.vcaps .b.sys{background:rgba(0,0,0,.45);color:#eee;border-radius:12px}
+.vcomp{position:absolute;left:12px;right:12px;bottom:118px;z-index:4}
+.vcomp input{background:rgba(38,16,34,.7);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.vbar{position:absolute;left:0;right:0;bottom:0;padding:16px 14px calc(env(safe-area-inset-bottom,0px) + 34px);display:flex;justify-content:center;align-items:center;gap:12px;background:linear-gradient(transparent,rgba(0,0,0,.7));z-index:4}
+.vbar button{width:50px;height:50px;border-radius:50%;border:0;background:rgba(255,255,255,.16);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;font-size:1.2rem;cursor:pointer}
+.vbar .vnext{width:62px;height:62px;border:2px solid var(--pass);color:var(--pass);font-size:1.5rem}
+.vbar .vkeep{width:62px;height:62px;border:2px solid var(--like);color:var(--like);font-size:1.5rem}
+.vbar .vend{background:#E5484D}
+.vhint{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 8px);text-align:center;margin:0;font-size:.72rem;color:rgba(255,255,255,.6);z-index:4}
+body.invideo .app{visibility:hidden}
+.mode{max-width:260px;margin:14px auto 0}
+.vcall{font-size:1rem}
+
+/* ---------- gold ---------- */
+.goldbadge{background:linear-gradient(135deg,#FFE29A,#E8B54A);color:#3A2600!important;font-weight:700;font-size:.7rem!important;padding:2px 8px;border-radius:999px}
+.goldbar{display:block;width:100%;text-align:left;margin:14px 0 4px;padding:12px 14px;border-radius:14px;border:1px solid #8A6A2A;background:linear-gradient(135deg,rgba(255,226,154,.14),rgba(232,181,74,.08));color:#FFE29A;font-size:.85rem;line-height:1.4;cursor:pointer}
+.goldtxt{display:block;color:#E8B54A;font-size:.8rem;margin-top:2px}
+.goldh{background:linear-gradient(100deg,#FFF1C9,#E8B54A);-webkit-background-clip:text;background-clip:text;color:transparent}
+.goldcta{background:linear-gradient(135deg,#FFE29A,#E8B54A)!important;color:#3A2600!important}
+.perks{list-style:none;padding:0;margin:0 0 14px;text-align:left;line-height:1.9;font-size:.92rem}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.plan{position:relative;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:14px;padding:16px 4px 10px;cursor:pointer;display:flex;flex-direction:column;gap:2px;align-items:center}
+.plan[aria-pressed=true]{border-color:#E8B54A;box-shadow:0 0 0 2px rgba(232,181,74,.35)}
+.plan i{position:absolute;top:-9px;left:50%;transform:translateX(-50%);white-space:nowrap;font-style:normal;font-size:.62rem;font-weight:700;background:#E8B54A;color:#3A2600;padding:1px 7px;border-radius:999px}
+.plan b{font-size:.85rem}.plan span{font:700 1.05rem Fraunces,serif}.plan small{font-size:.62rem;color:var(--muted);text-align:center}
+.goldcard{background:linear-gradient(135deg,rgba(255,226,154,.18),rgba(232,181,74,.08));border:1px solid #8A6A2A;border-radius:14px;padding:12px 14px;margin-top:12px;color:#FFE29A;font-size:.85rem}
+.goldcard b{display:block;font-size:1rem}
+.av.blurred{filter:blur(5px)}
+.vveil.gold button{background:linear-gradient(135deg,#FFE29A,#E8B54A);color:#3A2600}
+.vveil small{color:var(--muted)}
+
+/* ---------- auth + setup ---------- */
+.orn{display:flex;align-items:center;gap:12px;color:#F27AA0;margin:6px 0 14px;font-size:.9rem;text-shadow:0 0 10px rgba(242,122,160,.8)}
+.orn::before,.orn::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,rgba(242,122,160,.7))}
+.orn::after{transform:scaleX(-1)}
+.auth{width:100%;max-width:440px;height:100%;overflow:auto;padding:36px 20px 28px}
+.auth .brand{font-size:4.2rem;letter-spacing:.3em;padding-left:.3em;line-height:1.05;text-align:center;margin-top:24px}
+.auth .brand+.orn{margin-bottom:28px}
+.lead{font-family:Fraunces,Georgia,serif;font-size:1.5rem;line-height:1.25;margin:8px 0 22px;font-weight:500}
+.seg{display:flex;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px;margin-bottom:18px}
+.seg button{flex:1;border:0;background:none;color:var(--muted);font-weight:600;font-size:.92rem;padding:10px;border-radius:999px;cursor:pointer}
+.seg button[aria-selected="true"]{background:var(--ink);color:var(--bg)}
+.field{margin-bottom:12px}
+.field>label,.field>.lab{display:block;font-weight:600;font-size:.88rem;margin-bottom:6px}
+.field input:not([type=radio]):not([type=checkbox]){width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font-size:1rem;font-family:inherit}
+.field input[aria-invalid="true"]{border-color:var(--pass)}
+.err{color:var(--pass);font-size:.82rem;min-height:1.1em;margin-top:4px}
+.pw{position:relative}
+.pw input{padding-right:64px!important}
+.pw button{position:absolute;right:8px;top:8px;background:none;border:0;color:var(--muted);font-weight:600;font-size:.82rem;cursor:pointer;padding:6px}
+.choice{display:flex;gap:8px}
+.choice label{flex:1;position:relative}
+.choice input{position:absolute;opacity:0}
+.choice span{display:block;text-align:center;padding:11px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);cursor:pointer;font-weight:500}
+.choice input:checked+span{border-color:var(--accent);background:var(--accent);color:var(--accent-ink);font-weight:600}
+.choice input:focus-visible+span{outline:3px solid var(--accent);outline-offset:2px}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:.9rem;line-height:1.4;margin-top:6px}
+.check input{margin-top:3px;width:18px;height:18px;accent-color:var(--accent)}
+.cta{width:100%;background:var(--accent);color:var(--accent-ink);border:0;border-radius:999px;padding:14px;font-weight:600;font-size:1rem;cursor:pointer;margin-top:10px}
+.fine{color:var(--muted);font-size:.8rem;text-align:center;margin-top:18px;line-height:1.4}
+.hearts{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.h{position:absolute;font-style:normal;line-height:1;font-size:var(--s);color:#F27AA0;opacity:var(--o);filter:blur(var(--b,0px));text-shadow:0 0 18px rgba(242,122,160,.6);animation:fl var(--d) ease-in-out infinite alternate}
+@keyframes fl{from{transform:translateY(0) rotate(-8deg)}to{transform:translateY(-18px) rotate(8deg)}}
+.auth,.app{position:relative;z-index:1}
+.prog{height:5px;background:var(--line);border-radius:9px;overflow:hidden;margin:8px 0 12px}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,#F0A68C,#FF5C8A);border-radius:9px;transition:width .3s}
+.stepno{color:var(--muted);font-size:.82rem;margin:0}
+.st{font-family:Fraunces,Georgia,serif;font-size:1.7rem;margin:2px 0 4px;font-weight:700}
+.sub2{color:var(--muted);margin:0 0 16px;line-height:1.45}
+.slots{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.slot{aspect-ratio:3/4;border:2px dashed var(--line);border-radius:16px;background:var(--surface);position:relative;overflow:hidden;display:grid;place-items:center;color:var(--muted);cursor:pointer;text-align:center;font-size:.9rem}
+.slot:has(img){border-style:solid}
+.slot:focus-within{outline:3px solid var(--accent)}
+.slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.slot .x{position:absolute;top:6px;right:6px;width:30px;height:30px;border-radius:50%;border:0;background:rgba(0,0,0,.65);color:#fff;cursor:pointer;z-index:2}
+.slot .main{position:absolute;left:6px;bottom:6px;background:var(--accent);color:var(--accent-ink);border-radius:999px;padding:2px 9px;font-size:.72rem;font-weight:600;z-index:2}
+.slot input{position:absolute;opacity:0;width:1px;height:1px}
+.slot b{font-size:2rem;display:block;color:var(--accent);font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.chip{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 14px;font-size:.9rem;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+.field textarea{width:100%;min-height:120px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font-size:1rem;font-family:inherit;resize:vertical}
+.grp{display:block;font-weight:600;font-size:.88rem;margin:16px 0 8px}
+.grp small{color:var(--muted);font-weight:400}
+.match{position:absolute;right:14px;bottom:12px;font:700 .8rem "Instrument Sans",sans-serif;background:linear-gradient(135deg,#F0A68C,#FF5C8A);color:var(--accent-ink);padding:4px 10px;border-radius:999px}
+.both{font-size:.85rem;color:var(--accent);margin:4px 0}
+.facts{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.facts span{background:var(--bg);border-radius:10px;padding:6px 10px;font-size:.82rem}
+.count2{color:var(--muted);font-size:.78rem;text-align:right}
+.row2{display:flex;gap:10px;margin-top:10px}
+.row2 .cta{margin-top:0;flex:2}
+.ghost{flex:1;background:none;border:1.5px solid var(--line);color:var(--ink);border-radius:999px;padding:14px;font-size:.95rem;cursor:pointer}
+.pcard{background:var(--surface);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+img.ph{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.pgal{display:flex;gap:6px;padding:8px 8px 0}
+.pgal img{width:60px;height:60px;object-fit:cover;border-radius:10px}
+.pcard .cta{margin-top:14px}
+.ages{display:flex;gap:10px}.ages .field{flex:1}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.stats div{background:var(--bg);border-radius:12px;padding:10px;text-align:center;font-size:.75rem;color:var(--muted)}
+.stats b{display:block;font:700 1.4rem Fraunces,serif;color:var(--ink)}
+@media (min-width:600px){.app,.auth{height:min(100%,860px);margin:auto;border:1px solid var(--line);border-radius:36px;background:rgba(20,6,15,.55);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);padding-left:22px;padding-right:22px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="hearts" aria-hidden="true">
+  <i class="h" style="left:-6%;top:6%;--s:150px;--o:.10;--b:6px;--d:11s">♥</i>
+  <i class="h" style="right:-8%;top:38%;--s:170px;--o:.09;--b:7px;--d:13s">♥</i>
+  <i class="h" style="left:10%;bottom:-4%;--s:130px;--o:.10;--b:5px;--d:12s">♥</i>
+  <i class="h" style="left:12%;top:18%;--s:22px;--o:.35;--d:8s">♥</i>
+  <i class="h" style="right:14%;top:10%;--s:30px;--o:.28;--d:10s">♡</i>
+  <i class="h" style="left:78%;top:24%;--s:16px;--o:.40;--d:7s">♥</i>
+  <i class="h" style="left:5%;top:46%;--s:18px;--o:.30;--d:9s">♡</i>
+  <i class="h" style="right:6%;top:62%;--s:26px;--o:.30;--d:11s">♥</i>
+  <i class="h" style="left:30%;top:70%;--s:14px;--o:.35;--d:8s">♥</i>
+  <i class="h" style="left:68%;bottom:8%;--s:32px;--o:.25;--d:12s">♡</i>
+</div>
+
+<div class="auth" id="auth" hidden>
+  <h1 class="brand">VOW</h1>
+  <div class="orn" aria-hidden="true">♥</div>
+  <div id="authBody"></div>
+  <p class="fine">18+ only. Prototype: accounts are saved on this device.</p>
+</div>
+<div class="auth" id="setup" hidden></div>
+
+<div class="app" id="app" hidden>
+  <header><h1>VOW</h1><div class="who"><span class="goldbadge" id="goldBadge" hidden>✦ GOLD</span><span id="hi"></span><button id="logout">Log out</button></div></header>
+  <main id="main"></main>
+  <nav role="tablist">
+    <button role="tab" id="tabD" aria-selected="true"><span class="ic">♥</span>Discover</button>
+    <button role="tab" id="tabS" aria-selected="false"><span class="ic">✦</span>Spark</button>
+    <button role="tab" id="tabM" aria-selected="false"><span class="ic">📹</span>Matches<span class="count" id="cnt" hidden>0</span></button>
+    <button role="tab" id="tabP" aria-selected="false"><span class="ic">☻</span>Profile</button>
+  </nav>
+</div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="sheet" id="sheet"></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="vc" id="vc" hidden role="dialog" aria-label="Video call">
+  <div class="remote" id="vRemote">
+    <div class="rface" id="vFace"></div>
+    <div class="vsearch" id="vSearch"><div class="radar"><i></i><i></i><i></i><b>🎥</b></div><p>Finding someone who wants the same things…</p></div>
+    <div class="vveil" id="vVeil" hidden><span id="vVeilTxt"></span><button type="button" id="vReveal">Reveal now</button></div>
+    <span class="vstamp l" id="vStL">NEXT</span><span class="vstamp r" id="vStR">KEEP</span>
+    <span class="demo">Demo profile</span>
+  </div>
+  <video id="vSelf" class="self" autoplay playsinline muted></video>
+  <div class="self selfoff" id="vSelfOff" hidden>📷<br>Camera off</div>
+  <div class="vtop"><div class="vname" id="vName"></div><div class="vtimer" id="vTimer"></div><button class="iconbtn" id="vFlag" aria-label="Report or block">⚑</button></div>
+  <div class="vcaps" id="vCaps" aria-live="polite"></div>
+  <div class="vbar">
+    <button type="button" id="vMic" aria-label="Mute microphone">🎤</button>
+    <button type="button" class="vnext" id="vNext" aria-label="Next person">✕</button>
+    <button type="button" class="vkeep" id="vKeep" aria-label="Keep">♥</button>
+    <button type="button" id="vFlip" aria-label="Flip camera">🔄</button>
+    <button type="button" class="vend" id="vEnd" aria-label="End call">✆</button>
+  </div>
+  <p class="vhint">← Swipe for next · Swipe right to keep →</p>
+</div>
+
+<script>
+/* =========================================================
+   Demo people. In the real app these come from the server.
+   ========================================================= */
+const people=[
+ {id:'amina',n:"Amina",a:27,sex:'woman',c:"Casablanca",j:"Pediatric nurse",when:"Within 1 year",kids:"Wants 2–3 children",val:"Faith, Family, Honesty",bio:"I cook for my whole family every Sunday. Looking for someone steady, kind, and ready to build a home.",tags:["Hiking","Cooking","Reading"],g:["#2F7D5B","#173D36"],likes:true,
+  hi:"Hi! Okay this blind thing is a little scary 😅 how are you?",r:["Ha, I love that. I work nights at the hospital, so talking to someone at this hour is a treat.","For me a perfect Sunday is a big family lunch, then a long walk by the sea.","Honestly I want something real. I’m tired of chatting forever with no direction.","You seem kind. That matters more to me than anything on a profile."]},
+ {id:'yassine',n:"Yassine",a:31,sex:'man',c:"Rabat",j:"Software engineer",when:"1–2 years",kids:"Wants 2 children",val:"Loyalty, Growth, Humor",bio:"Quiet on the outside, talkative once I know you. I want a partner to travel with and grow old with.",tags:["Football","Travel","Coffee"],g:["#C27A2C","#6E3B12"],likes:false,
+  hi:"Hey 👋 so… we can’t see each other yet. Tell me something people usually get wrong about you.",r:["Fair! People think I’m serious, but I’m the one who makes the bad jokes at dinner.","I’d love to travel to Japan one day. Somewhere you dream about?","I’m close to my mom, she asks every week if I met someone 😄","I like how you think. What does commitment mean to you?"]},
+ {id:'salma',n:"Salma",a:29,sex:'woman',c:"Marrakech",j:"Architect",when:"Within 1 year",kids:"Open to kids",val:"Kindness, Ambition, Family",bio:"I design homes for a living and I’m ready to find the person I’ll share mine with.",tags:["Design","Painting","Tea"],g:["#B5503F","#5E1F14"],likes:true,
+  hi:"Salam! I like this idea, talking before judging a photo. What’s on your mind tonight?",r:["Nice. I just finished a project, a little riad with a garden. I’m still smiling about it.","My non-negotiable in a marriage? Respect, even when we disagree.","Tea, always. Mint, too sweet, the Marrakech way 🍵","I’m enjoying this. You’re easy to talk to."]},
+ {id:'omar',n:"Omar",a:33,sex:'man',c:"Agadir",j:"Teacher",when:"Within 1 year",kids:"Wants 3 children",val:"Faith, Patience, Service",bio:"Teacher, volunteer, and terrible at dancing. Seeking a serious relationship that leads to marriage.",tags:["Surf","Volunteering","Books"],g:["#2B6C8F","#10304A"],likes:true,
+  hi:"Hello! Fair warning, I’m a teacher so I might ask a lot of questions 😄",r:["Love that answer. I surf before school most mornings, it keeps me calm.","Family is everything to me. We do a big couscous every Friday.","What made you want to get serious now?","I think we’d get along. I hope you tap Keep."]},
+ {id:'lina',n:"Lina",a:26,sex:'woman',c:"Tangier",j:"Doctor",when:"2–3 years",kids:"Wants 2 children",val:"Honesty, Learning, Calm",bio:"Busy schedule, big heart. I’m looking for someone who respects my work and shares my values.",tags:["Running","Languages","Film"],g:["#7A4E9C","#3A1F52"],likes:false,
+  hi:"Hi there. Between two shifts, so be interesting 😉",r:["Okay, that was interesting. I speak four languages, ask me one word.","My work is a big part of my life. Would that be okay for you?","I like honesty most. Tell me one thing you’re not proud of.","Hm, you surprised me. In a good way."]},
+ {id:'karim',n:"Karim",a:30,sex:'man',c:"Fes",j:"Chef",when:"1–2 years",kids:"Open to kids",val:"Generosity, Humor, Faith",bio:"I show love through food. Ready to meet someone for a real, lasting partnership.",tags:["Cooking","Music","Markets"],g:["#8A6D1E","#43350A"],likes:true,
+  hi:"Hey! Quick question before anything: sweet or savory? It tells me everything 😄",r:["Ha, good answer. I’d cook you pastilla to celebrate it.","What dish reminds you of home?","I want a home that’s loud, warm, and full of guests.","I like your energy. Let’s not let this spark go out."]},
+ {id:'nour',n:"Nour",a:28,sex:'woman',c:"Rabat",j:"Lawyer",when:"1–2 years",kids:"Wants children",val:"Respect, Loyalty, Faith",bio:"Serious at work, silly at home. I believe the best marriages are built on friendship.",tags:["Books","Swimming","Coffee"],g:["#A33B67","#4E1230"],likes:true,
+  hi:"Hi! I promise I’m nicer than lawyers on TV 😄 What brings you here?",r:["I agree. Friendship first, then everything else.","I read a book a week. What was the last thing that really moved you?","Loyalty is my number one value. No games.","This was nice. Really nice actually."]},
+ {id:'hamza',n:"Hamza",a:32,sex:'man',c:"Casablanca",j:"Civil engineer",when:"Within 1 year",kids:"Wants 2 children",val:"Responsibility, Family, Humor",bio:"I build bridges for a living, literally. Looking for my partner in everything.",tags:["Gym","Travel","Photography"],g:["#3E6B48","#16301D"],likes:true,
+  hi:"Salam 🙂 So, what’s the best thing that happened to you this week?",r:["That’s great! Mine: I finished a bridge project after two years.","I’m ready to settle down. I want to come home to someone, you know?","Do you like to travel? I’m dreaming of Istanbul.","I’m tapping Keep, just so you know 😊"]},
+ {id:'imane',n:"Imane",a:25,sex:'woman',c:"Agadir",j:"Graphic designer",when:"2–3 years",kids:"Open to kids",val:"Creativity, Kindness, Growth",bio:"Sunsets, sketchbooks and slow mornings. Looking for someone gentle and ambitious.",tags:["Art","Surfing","Music"],g:["#C2603A","#5A2416"],likes:false,
+  hi:"Hey! I drew a little heart while waiting for someone 🎨 hi!",r:["Cute. What kind of music do you listen to when nobody’s around?","I want a partner who also has dreams of their own.","I’m slow to open up, but when I do, I’m all in.","You’re fun. I didn’t expect that."]},
+ {id:'mehdi',n:"Mehdi",a:29,sex:'man',c:"Tangier",j:"Pharmacist",when:"1–2 years",kids:"Wants children",val:"Honesty, Patience, Faith",bio:"Calm, curious, and always on time. Ready for something that lasts.",tags:["Hiking","Cinema","Chess"],g:["#4A4F9C","#1D2050"],likes:true,
+  hi:"Hi! I have one rule here: be honest. Deal? 🙂",r:["Deal. Then honestly: I’m a bit shy, but I really want to meet someone.","I play chess every evening. Patience is my thing.","For me marriage is a team. Two people choosing each other every day.","I enjoyed this a lot. I hope we keep talking."]}
+];
+const GENERIC=["Haha, I like that answer.","Tell me more, what does a normal week look like for you?","That’s honestly refreshing to hear.","How close are you with your family?","Okay quick one: tea or coffee?","I’m smiling at my phone right now 😄"];
+const QUESTIONS=["What does a perfect Sunday at home look like for you?","What’s one thing you want your future home to always have?","Which city would you want to build a life in?","What’s a small thing that makes you feel loved?","What did your parents’ marriage teach you?","What would your best friend warn me about? 😄","What dish reminds you of home?"];
+const QOTD=QUESTIONS[Math.floor(Date.now()/864e5)%QUESTIONS.length];
+const SPARK_SECONDS=180, UNVEIL_AT=5;
+
+/* ---------- helpers ---------- */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const grad=p=>`linear-gradient(135deg,${p.g[0]},${p.g[1]})`;
+const byId=id=>people.find(p=>p.id===id);
+const fmt=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
+const main=$('main');
+const CONTACT=/(\+?\d[\d\s.-]{7,}\d|https?:\/\/|www\.|whats\s?app|insta(gram)?|snap(chat)?|telegram|@[a-z0-9_.]{3,})/i;
+let sparkMode='video',me=null,data=null,tab='D',deck=[],idx=0,sp=null,spTick=null,chatId=null,lastSparkId=null;
+
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('show'),2600)}
+function openSheet(html,ready){const s=$('sheet');s.innerHTML=html;$('modal').classList.add('show');s.querySelectorAll('[data-close]').forEach(b=>b.onclick=closeSheet);if(ready)ready(s);const f=s.querySelector('button,input');if(f)f.focus()}
+let sheetTimer=null;
+function closeSheet(){clearInterval(sheetTimer);$('modal').classList.remove('show')}
+$('modal').onclick=e=>{if(e.target.id==='modal')closeSheet()};
+
+/* ---------- per-user data ---------- */
+function loadData(){let d=null;try{d=JSON.parse(localStorage.getItem('vow_data_'+me.email)||'null')}catch(e){}
+  data=Object.assign({matches:[],via:{},chats:{},blocked:[],reports:[],sparks:0,gold:null},d||{})}
+function saveData(){try{localStorage.setItem('vow_data_'+me.email,JSON.stringify(data))}catch(e){}}
+function pool(){
+  const s=me.profile.show,g=s==='Women'?'woman':s==='Men'?'man':null;
+  let l=people.filter(p=>!data.blocked.includes(p.id));
+  if(g)l=l.filter(p=>p.sex===g);
+  return l;
+}
+function updateCount(){const c=$('cnt');c.hidden=!data.matches.length;c.textContent=data.matches.length}
+
+/* ---------- tabs ---------- */
+function setTab(t){
+  tab=t;chatId=null;
+  ['D','S','M','P'].forEach(k=>$('tab'+k).setAttribute('aria-selected',k===t));
+  ({D:renderDiscover,S:renderSpark,M:renderMatches,P:renderProfile})[t]();
+}
+['D','S','M','P'].forEach(k=>$('tab'+k).onclick=()=>setTab(k));
+
+/* =========================================================
+   DISCOVER  (Tinder-style swipe)
+   ========================================================= */
+function buildDeck(){deck=pool().filter(p=>!data.matches.includes(p.id));idx=0}
+function compat(p){
+  const pr=me.profile,shared=[...p.val.split(', ').filter(v=>pr.values.includes(v)),...p.tags.filter(t=>pr.hobbies.includes(t))];
+  return {s:Math.min(98,58+shared.length*9+(p.when===pr.when?10:0)),shared};
+}
+function cardHTML(p){
+  const c=compat(p);
+  return `<div class="photo" style="background:${grad(p)}">${p.n[0]}<span class="match">${c.s}% match</span>
+    <span class="stamp l">LIKE</span><span class="stamp p">PASS</span><span class="live">Online for Spark</span></div>
+  <div class="info"><h2>${p.n}, ${p.a}</h2>
+    <div class="sub">${p.c} · ${p.j}</div>
+    <div class="intent"><b>Ready to marry</b>${p.when}. ${p.kids}.</div>
+    ${c.shared.length?`<div class="both">✨ You both love: ${c.shared.join(', ')}</div>`:''}
+    <div class="bio">${p.bio}</div>
+    <div class="tags">${[...p.val.split(', '),...p.tags].map(t=>`<span>${t}</span>`).join('')}</div>
+  </div>`;
+}
+function renderDiscover(){
+  if(idx>=deck.length){
+    main.innerHTML=`<div class="empty"><p>You’ve seen everyone nearby for now.<br>Try a blind Spark, or start over.</p><button id="again">Start over</button> <button id="toSpark">Find a spark ✦</button></div>`;
+    $('again').onclick=()=>{buildDeck();renderDiscover()};$('toSpark').onclick=()=>setTab('S');return;
+  }
+  main.innerHTML=`<div class="deck" id="deck"></div>
+  <div class="actions"><button class="pass" id="bp" aria-label="Pass">✕</button><button class="spk" id="bs" aria-label="Start a live video date">✦</button><button class="like" id="bl" aria-label="Like">♥</button></div>
+  <p class="hint">✦ = live video date right now</p>`;
+  const d=$('deck');
+  if(deck[idx+1]){const b=document.createElement('div');b.className='card behind';b.innerHTML=cardHTML(deck[idx+1]);d.appendChild(b)}
+  const c=document.createElement('div');c.className='card';c.innerHTML=cardHTML(deck[idx]);d.appendChild(c);
+  attachDrag(c);
+  $('bp').onclick=()=>fling(c,-1);$('bl').onclick=()=>fling(c,1);
+  $('bs').onclick=()=>{const p=deck[idx];idx++;renderDiscover();openVideo('random',p)};
+}
+function attachDrag(c){
+  let sx=0,dx=0,drag=false;
+  const l=c.querySelector('.stamp.l'),p=c.querySelector('.stamp.p');
+  c.onpointerdown=e=>{drag=true;sx=e.clientX;c.setPointerCapture(e.pointerId);c.style.transition='none'};
+  c.onpointermove=e=>{if(!drag)return;dx=e.clientX-sx;
+    c.style.transform=`translateX(${dx}px) rotate(${dx/18}deg)`;
+    l.style.opacity=Math.max(0,dx/100);p.style.opacity=Math.max(0,-dx/100)};
+  c.onpointerup=c.onpointercancel=()=>{if(!drag)return;drag=false;
+    if(Math.abs(dx)>100)fling(c,dx>0?1:-1);
+    else{c.style.transition='transform .2s';c.style.transform='';l.style.opacity=p.style.opacity=0}
+    dx=0};
+}
+function fling(c,dir){
+  const person=deck[idx];
+  c.style.transition='transform .28s ease-out,opacity .28s';
+  c.style.transform=`translateX(${dir*500}px) rotate(${dir*25}deg)`;c.style.opacity=0;
+  setTimeout(()=>{idx++;renderDiscover();if(dir===1&&person.likes)makeMatch(person,'swipe')},260);
+}
+function makeMatch(p,via,history,opts){
+  if(!data.matches.includes(p.id))data.matches.unshift(p.id);
+  data.via[p.id]=via;
+  data.chats[p.id]=data.chats[p.id]||[];
+  const c=data.chats[p.id];
+  if(history&&history.length)c.push(...history);
+  c.push({f:'sys',t:via==='video'?'You both swiped right on video. 💞':via==='spark'?'You both tapped Keep. This conversation is yours now.':`You matched. Ice-breaker: ${p.hi.split(/[!?.]/)[0]}…`});
+  saveData();updateCount();
+  if(opts&&opts.silent)return;
+  let n=3;
+  openSheet(`<div class="big">💞</div><h2>It’s a match</h2><p>You and ${p.n} both want something serious.</p>
+    <p class="vcall">📹 Connecting video in <b id="mCount">${n}</b>…</p>
+    <div class="row2"><button class="ghost" id="mLater">Not now</button><button class="cta" id="mJoin">📹 Join now</button></div>`,
+    s=>{
+      s.querySelector('#mJoin').onclick=()=>openVideo('match',p);
+      s.querySelector('#mLater').onclick=closeSheet;
+      sheetTimer=setInterval(()=>{n--;const e=$('mCount');if(e)e.textContent=n;if(n<=0)openVideo('match',p)},1000);
+    });
+}
+
+/* =========================================================
+   SPARK  (Omegle-style blind live chat, 3 minutes)
+   ========================================================= */
+function renderSpark(){
+  if(sp&&sp.phase==='search')return renderSearching();
+  if(sp&&sp.phase==='chat')return renderSparkChat();
+  main.innerHTML=`<div class="spark">
+    <p class="kicker">Live video · face to face</p>
+    <h2 class="st">Meet someone new, now.</h2>
+    <p class="sub2">Your camera opens and you’re connected live with someone who also wants marriage. Swipe left for next, swipe right to keep.</p>
+    <button class="orb" id="go"><span>🎥</span>Start video</button>
+    <div class="steps3"><div><i>🎥</i>Instant video with someone new</div><div><i>👈</i>Swipe left for next</div><div><i>💞</i>Both swipe right = match</div></div>
+    ${isGold()?'<p class="goldtxt">✦ Gold member: you see everyone clearly</p>':'<button class="goldbar" id="gbar">✦ <b>Free:</b> calls stay blurred, only age shown. <u>Get Gold</u> to see faces and names.</button>'}
+    <ul class="rules"><li>Report anyone with ⚑.</li><li>18+ only. Never send money or share your address.</li></ul>
+  </div>`;
+  $('go').onclick=()=>openVideo('random');
+  if($('gbar'))$('gbar').onclick=()=>openGold();
+}
+function startSearch(){
+  stopSpark();
+  const opts=pool().filter(p=>!data.matches.includes(p.id));
+  if(!opts.length){toast('You’ve met everyone in the demo. Check your matches!');sp=null;renderSpark();return}
+  const choices=opts.length>1?opts.filter(p=>p.id!==lastSparkId):opts;
+  const p=choices[Math.floor(Math.random()*choices.length)];
+  sp={phase:'search'};renderSpark();
+  sp.wait=setTimeout(()=>connect(p,true),1600+Math.random()*1600);
+}
+function renderSearching(){
+  main.innerHTML=`<div class="spark"><div class="radar"><i></i><i></i><i></i><b>♥</b></div>
+  <div class="searching"><strong>Looking for your spark…</strong>Matching you with someone who wants the same timeline.</div>
+  <button class="pillbtn" id="cancel" style="margin-top:22px">Cancel</button></div>`;
+  $('cancel').onclick=()=>{stopSpark();renderSpark()};
+}
+function connect(p,blind){
+  stopSpark();lastSparkId=p.id;data.sparks++;saveData();
+  sp={phase:'chat',p,blind,left:SPARK_SECONDS,sent:0,got:0,revealed:!blind,warned:false,pending:false,
+      msgs:[{f:'sys',t:blind?'Connected. You’re both anonymous for now.':`Live chat with ${p.n}. You have 3 minutes.`},{f:'q',t:'Tonight’s question: '+QOTD}]};
+  if(tab!=='S'){tab='S';['D','S','M','P'].forEach(k=>$('tab'+k).setAttribute('aria-selected',k==='S'))}
+  renderSpark();
+  spTick=setInterval(tick,1000);
+  botReply(true);
+}
+function stopSpark(){clearInterval(spTick);spTick=null;if(sp){clearTimeout(sp.wait);clearTimeout(sp.typingT)}sp=null}
+function tick(){
+  if(!sp||sp.phase!=='chat')return;
+  sp.left--;
+  const t=$('spTimer');if(t){t.textContent=fmt(Math.max(0,sp.left));t.classList.toggle('warn',sp.left<=30)}
+  if(sp.left<=0){clearInterval(spTick);if(tab!=='S')setTab('S');askDecision()}
+}
+function renderSparkChat(){
+  const p=sp.p;
+  main.innerHTML=`<div class="chat">
+    <div class="topbar">
+      <button class="pillbtn" id="spNext">Next ↻</button>
+      <div class="timer" id="spTimer" aria-label="Time left">${fmt(sp.left)}</div>
+      <button class="pillbtn keep" id="spKeep">♥ Keep</button>
+      <button class="iconbtn" id="spFlag" aria-label="Report or block">⚑</button>
+    </div>
+    <div class="veil"><div class="face" id="face" style="background:${grad(p)}">${p.n[0]}</div><div class="vlbl" id="vlbl"></div></div>
+    <div class="chem">Chemistry<div><i id="chem"></i></div></div>
+    <div class="msgs" id="msgs"></div>
+    <form class="composer" id="spForm" autocomplete="off"><input id="spIn" maxlength="300" placeholder="Say something real…" aria-label="Message"><button aria-label="Send">➤</button></form>
+  </div>`;
+  const box=$('msgs');sp.msgs.forEach(m=>box.appendChild(bubble(m)));
+  if(sp.pending)showTyping(true);
+  box.scrollTop=box.scrollHeight;
+  updateVeil();
+  $('spNext').onclick=()=>{toast('Skipped. Finding someone new…');startSearch()};
+  $('spKeep').onclick=()=>decide(true);
+  $('spFlag').onclick=()=>openSafety(p,'spark');
+  $('spForm').onsubmit=e=>{e.preventDefault();const i=$('spIn'),v=i.value.trim();if(!v)return;i.value='';sparkSend(v)};
+}
+function bubble(m){const d=document.createElement('div');d.className='b '+m.f;d.textContent=m.t;return d}
+function showTyping(on){
+  const box=$('msgs');if(!box)return;let t=$('typing');
+  if(on&&!t){t=document.createElement('div');t.className='typing';t.id='typing';t.innerHTML='<span></span><span></span><span></span>';box.appendChild(t);box.scrollTop=box.scrollHeight}
+  if(!on&&t)t.remove();
+}
+function sparkPush(m){
+  sp.msgs.push(m);
+  const box=$('msgs');
+  if(box&&tab==='S'&&!chatId){const t=$('typing');box.insertBefore(bubble(m),t||null);box.scrollTop=box.scrollHeight}
+}
+function sparkSend(text){
+  if(!sp||sp.phase!=='chat')return;
+  sparkPush({f:'me',t:text});sp.sent++;
+  if(CONTACT.test(text)&&!sp.warned){sp.warned=true;sparkPush({f:'sys',t:'🛡️ For your safety, keep chatting on VOW until you trust someone. Never send money to someone you just met.'})}
+  if(!sp.revealed&&sp.sent>=UNVEIL_AT){sp.revealed=true;sparkPush({f:'sys',t:`✨ Unveiled! Say hi to ${sp.p.n}.`});toast(`✨ You unveiled ${sp.p.n}`)}
+  updateVeil();botReply(false);
+}
+function botReply(first){
+  if(!sp||sp.pending)return;
+  const s=sp;s.pending=true;
+  s.typingT=setTimeout(()=>{
+    if(sp!==s)return;showTyping(true);
+    s.typingT=setTimeout(()=>{
+      if(sp!==s||s.phase!=='chat')return;
+      s.pending=false;showTyping(false);
+      const p=s.p,line=first?p.hi:(s.got-1<p.r.length?p.r[s.got-1]:GENERIC[(s.got)%GENERIC.length]);
+      s.got++;sparkPush({f:'them',t:line});updateVeil();
+    },900+Math.random()*1300);
+  },first?900:500);
+}
+function updateVeil(){
+  if(!sp)return;const p=sp.p,f=$('face'),l=$('vlbl'),c=$('chem');if(!f)return;
+  f.style.filter=`blur(${sp.revealed?0:Math.max(6,26-sp.sent*4)}px)`;
+  const left=UNVEIL_AT-sp.sent;
+  l.innerHTML=sp.revealed?`<b>${p.n}, ${p.a}</b> · ${p.c} · ${p.j}`:`<b>Someone, ${p.a}</b> · ${p.c} · unveils in ${left} message${left===1?'':'s'}`;
+  c.style.width=Math.min(100,sp.sent*9+sp.got*8+(sp.revealed?12:0))+'%';
+}
+function askDecision(){
+  if(!sp)return;clearInterval(spTick);sp.phase='decide';
+  openSheet(`<div class="big">⏳</div><h2>Time’s up</h2><p>Want to keep talking to ${sp.revealed?sp.p.n:'this person'}? If they choose Keep too, it’s a match.</p>
+  <div class="row2"><button class="ghost" id="dN">Next</button><button class="cta" id="dK">♥ Keep</button></div>`,
+  s=>{s.querySelector('#dN').onclick=()=>{closeSheet();decide(false)};s.querySelector('#dK').onclick=()=>{closeSheet();decide(true)}});
+}
+function decide(keep){
+  if(!sp)return;
+  const s=sp,p=s.p;
+  if(!keep){startSearch();return}
+  const theyKeep=p.likes?s.sent>=2:(s.sent>=6&&s.got>=3);
+  const history=s.msgs.filter(m=>m.f==='me'||m.f==='them');
+  stopSpark();renderSpark();
+  if(theyKeep)makeMatch(p,'spark',history);
+  else openSheet(`<div class="big">🌙</div><h2>Not this time</h2><p>${s.revealed?p.n:'They'} moved on. Not every spark catches, and that’s okay. Your next one might.</p>
+    <div class="row2"><button class="ghost" data-close>Done</button><button class="cta" id="again">Next spark ✦</button></div>`,
+    sh=>sh.querySelector('#again').onclick=()=>{closeSheet();startSearch()});
+}
+
+/* =========================================================
+   VIDEO  (Omegle-style live camera, swipe to skip or keep)
+   Demo: your camera is real; the other person is simulated.
+   Real two-way video needs WebRTC + a signaling server.
+   ========================================================= */
+let vc=null,vTick=null,camStream=null,camFacing='user',micOn=true;
+function pickStranger(){
+  const opts=pool().filter(p=>!data.matches.includes(p.id));
+  if(!opts.length)return null;
+  const ch=opts.length>1?opts.filter(p=>p.id!==lastSparkId):opts;
+  return ch[Math.floor(Math.random()*ch.length)];
+}
+async function startCam(){
+  stopCam();
+  const v=$('vSelf'),off=$('vSelfOff');
+  try{
+    if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error('unsupported');
+    camStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:camFacing},audio:true});
+    if(!vc){stopCam();return}
+    camStream.getAudioTracks().forEach(t=>t.enabled=micOn);
+    v.srcObject=camStream;v.classList.toggle('mirror',camFacing==='user');v.hidden=false;off.hidden=true;
+  }catch(e){
+    v.hidden=true;off.hidden=false;
+    toast('Camera is off. Allow camera and microphone access in your settings.');
+  }
+}
+function stopCam(){if(camStream){camStream.getTracks().forEach(t=>t.stop());camStream=null}const v=$('vSelf');if(v)v.srcObject=null}
+
+function openVideo(mode,p){
+  stopSpark();closeSheet();
+  vc={mode,p:null,phase:'search',caps:[]};
+  $('vc').hidden=false;document.body.classList.add('invideo');
+  startCam();
+  clearInterval(vTick);vTick=setInterval(vTickFn,1000);
+  if(p)vConnect(p,mode==='match'?0:false);else vSearch();
+}
+function vSearch(){
+  if(!vc)return;
+  const p=pickStranger();
+  if(!p){toast('You’ve met everyone in the demo. Check your matches!');endVideo();return}
+  Object.assign(vc,{mode:'random',p:null,phase:'search'});
+  clearTimeout(vc.wait);clearTimeout(vc.typingT);
+  $('vSearch').hidden=false;$('vFace').hidden=true;$('vVeil').hidden=true;$('vCaps').innerHTML='';
+  $('vName').textContent='Finding someone…';$('vTimer').textContent='';
+  $('vKeep').hidden=false;$('vNext').setAttribute('aria-label','Next person');
+  vc.wait=setTimeout(()=>vConnect(p,true),1500+Math.random()*1500);
+}
+function vConnect(p,blur){
+  if(!vc)return;
+  lastSparkId=p.id;if(vc.mode==='random'){data.sparks++;saveData()}
+  const locked=vc.mode==='match'?hiddenFor(p):(!!blur&&!isGold());
+  Object.assign(vc,{p,phase:'live',locked,blur:blur&&!locked?8:0,left:SPARK_SECONDS,elapsed:0,sent:0,got:0,pending:false,warned:false,revealed:!blur&&!locked});
+  $('vSearch').hidden=true;
+  const f=$('vFace');f.hidden=false;f.style.background=grad(p);f.textContent=p.n[0];
+  $('vCaps').innerHTML='';
+  $('vKeep').hidden=vc.mode==='match';
+  $('vNext').setAttribute('aria-label',vc.mode==='match'?'End call':'Next person');
+  vRender();
+  vCap({f:'sys',t:vc.mode==='match'?`📹 Video call with ${nm(p)}`:'Connected. Say hi! 👋'});
+  vBot(true);
+}
+function vRender(){
+  if(!vc||vc.phase!=='live')return;
+  const p=vc.p,f=$('vFace');
+  f.style.filter=`blur(${vc.locked?26:vc.blur>0?18:0}px)`;
+  f.textContent=vc.locked?'':p.n[0];
+  $('vVeil').hidden=!(vc.locked||vc.blur>0);
+  $('vVeil').classList.toggle('gold',vc.locked);
+  $('vVeilTxt').innerHTML=vc.locked?`🔒 <b>Someone, ${p.a}</b><br><small>Free members see Spark calls blurred</small>`:`🌫️ Video unblurs in <b>${vc.blur}</b>s`;
+  $('vReveal').textContent=vc.locked?'✦ Unblur with Gold':'Reveal now';
+  $('vName').innerHTML=vc.locked?`<b>Someone, ${p.a}</b>`:vc.revealed||vc.mode==='match'?`<b>${p.n}, ${p.a}</b> · ${p.c}`:`<b>Someone, ${p.a}</b> · ${p.c}`;
+  const t=$('vTimer');
+  if(vc.mode==='match'){t.textContent=fmt(vc.elapsed);t.classList.remove('warn')}
+  else{t.textContent=fmt(Math.max(0,vc.left));t.classList.toggle('warn',vc.left<=30)}
+}
+function vReveal(){if(!vc||vc.phase!=='live')return;vc.blur=0;vc.revealed=true;vRender()}
+function vTickFn(){
+  if(!vc||vc.phase!=='live')return;
+  vc.elapsed++;
+  if(vc.blur>0&&!vc.locked){vc.blur--;if(!vc.blur)vReveal()}
+  if(vc.mode==='random'){vc.left--;if(vc.left<=0){vc.phase='decide';vAskDecision()}}
+  vRender();
+}
+function vCap(m){
+  if(!vc)return;
+  const box=$('vCaps');box.appendChild(bubble(m));
+  while(box.children.length>3)box.firstChild.remove();
+}
+function vSend(text){
+  if(!vc||vc.phase!=='live')return;
+  vCap({f:'me',t:text});vc.sent++;
+  if(CONTACT.test(text)&&!vc.warned){vc.warned=true;vCap({f:'sys',t:'🛡️ Take your time before sharing contact details.'})}
+  if(vc.sent>=2&&vc.blur>0)vReveal();
+  vBot(false);
+}
+function vBot(first){
+  if(!vc||vc.pending)return;
+  const s=vc,p=s.p;s.pending=true;
+  s.typingT=setTimeout(()=>{
+    if(vc!==s||s.p!==p||s.phase!=='live')return;
+    s.pending=false;
+    const line=first?p.hi:(s.got-1<p.r.length?p.r[s.got-1]:GENERIC[s.got%GENERIC.length]);
+    s.got++;vCap({f:'them',t:'🗣️ '+line});vBot(false);
+  },first?1300:4500+Math.random()*2500);
+}
+function vNext(){
+  if(!vc)return;
+  if(vc.mode==='match'){endVideo();return}
+  if(vc.phase==='live')toast('Next ↻');
+  vSearch();
+}
+function vKeep(){
+  if(!vc||vc.phase==='search'||vc.mode==='match')return;
+  const p=vc.p,theyKeep=p.likes?vc.elapsed>=8:vc.elapsed>=45;
+  if(!theyKeep){toast(`${vc.revealed?p.n:'They'} swiped next. Finding someone new…`);vSearch();return}
+  makeMatch(p,vc.locked||!vc.revealed&&!isGold()?'video':'videoOpen',[],{silent:true});
+  vc.mode='match';vc.phase='live';vc.blur=0;vc.revealed=!vc.locked;
+  $('vKeep').hidden=true;$('vNext').setAttribute('aria-label','End call');
+  vCap({f:'sys',t:`💞 It’s a match! You and ${nm(p)} both swiped right.`});
+  toast('💞 It’s a match!');vRender();
+}
+function vAskDecision(){
+  const p=vc.p;
+  openSheet(`<div class="big">⏳</div><h2>Time’s up</h2><p>Keep ${vc.revealed?p.n:'this person'}? If they keep you too, it’s a match and the call continues.</p>
+    <div class="row2"><button class="ghost" id="dN">Next</button><button class="cta" id="dK">♥ Keep</button></div>`,
+    s=>{s.querySelector('#dN').onclick=()=>{closeSheet();vSearch()};s.querySelector('#dK').onclick=()=>{closeSheet();if(vc)vc.phase='live';vKeep()}});
+}
+function endVideo(){
+  if(!vc)return;
+  clearInterval(vTick);clearTimeout(vc.wait);clearTimeout(vc.typingT);
+  const p=vc.p,wasMatch=vc.mode==='match',dur=vc.elapsed||0;
+  vc=null;stopCam();
+  $('vc').hidden=true;document.body.classList.remove('invideo');
+  if(wasMatch&&p&&data.matches.includes(p.id)&&dur>0)chatPush(p.id,{f:'sys',t:`📹 Video call · ${fmt(dur)}`});
+  if(tab==='M'&&chatId)renderChat(chatId);else setTab(tab);
+}
+function initVideoUI(){
+  $('vNext').onclick=vNext;$('vKeep').onclick=vKeep;$('vEnd').onclick=endVideo;$('vReveal').onclick=()=>{if(vc&&vc.locked)openGold();else vReveal()};
+  $('vFlag').onclick=()=>{if(vc&&vc.p)openSafety(vc.p,'video')};
+  $('vMic').onclick=()=>{micOn=!micOn;if(camStream)camStream.getAudioTracks().forEach(t=>t.enabled=micOn);$('vMic').textContent=micOn?'🎤':'🔇';$('vMic').setAttribute('aria-pressed',!micOn)};
+  $('vFlip').onclick=()=>{camFacing=camFacing==='user'?'environment':'user';startCam()};
+  const r=$('vRemote'),L=$('vStL'),R=$('vStR');let sx=0,dx=0,drag=false;
+  r.onpointerdown=e=>{if(!vc||vc.phase!=='live'||e.target.closest('button'))return;drag=true;sx=e.clientX;dx=0;r.setPointerCapture(e.pointerId);r.style.transition='none'};
+  r.onpointermove=e=>{if(!drag)return;dx=e.clientX-sx;r.style.transform=`translateX(${dx}px) rotate(${dx/30}deg)`;
+    R.style.opacity=vc.mode==='match'?0:Math.max(0,dx/100);L.style.opacity=Math.max(0,-dx/100)};
+  r.onpointerup=r.onpointercancel=()=>{if(!drag)return;drag=false;r.style.transition='transform .25s';r.style.transform='';L.style.opacity=R.style.opacity=0;
+    if(dx<-90)vNext();else if(dx>90&&vc&&vc.mode!=='match')vKeep();dx=0};
+}
+
+/* =========================================================
+   MATCHES + CHAT
+   ========================================================= */
+function renderMatches(){
+  chatId=null;
+  if(!data.matches.length){main.innerHTML=`<div class="empty"><p>No matches yet.<br>Swipe in Discover or start a live video. When you both choose each other, they show up here.</p><button id="toS">Start video 🎥</button></div>`;$('toS').onclick=()=>setTab('S');return}
+  main.innerHTML=`<div class="list">${data.matches.map(id=>{const p=byId(id);if(!p)return'';const hid=hiddenFor(p),last=[...(data.chats[id]||[])].reverse().find(m=>m.t.startsWith('📹'));
+    return `<div class="mrow"><button class="m" data-id="${id}"><div class="av${hid?' blurred':''}" style="background:${grad(p)}">${hid?'':p.n[0]}</div>
+    <div><strong>${hid?`🔒 Someone, ${p.a}`:`${p.n}, ${p.a}`}${(data.via[id]||'').startsWith('video')?'<span class="via">🎥 Spark</span>':''}</strong><p>${last?esc('Last call: '+last.t.replace('📹 Video call · ','')):'Tap to start a video call'}${hid?'<span class="goldtxt">✦ Get Gold to see who</span>':''}</p></div><span class="callbtn" aria-hidden="true">📹</span></button>
+    <button class="iconbtn" data-flag="${id}" aria-label="Report, block or unmatch ${p.n}">⚑</button></div>`}).join('')}</div>`;
+  main.querySelectorAll('.m').forEach(b=>b.onclick=()=>openVideo('match',byId(b.dataset.id)));
+  if(!isGold()&&data.matches.some(id=>hiddenFor(byId(id)||{})))main.querySelector('.list').insertAdjacentHTML('afterbegin',`<button class="goldbar" id="gbar">✦ <b>VOW Gold</b> · See the names and faces of your Spark matches</button>`),$('gbar').onclick=()=>openGold();
+  main.querySelectorAll('[data-flag]').forEach(b=>b.onclick=()=>openSafety(byId(b.dataset.flag),'match'));
+}
+function renderChat(id){
+  const p=byId(id);if(!p)return renderMatches();chatId=id;
+  main.innerHTML=`<div class="chat">
+    <div class="topbar"><button class="iconbtn" id="back" aria-label="Back">‹</button><div class="av" style="background:${grad(p)}">${p.n[0]}</div>
+      <div class="tt"><strong>${p.n}, ${p.a}</strong><small>${p.c} · ${p.when}</small></div>
+      <button class="iconbtn" id="cVid" aria-label="Video call">📹</button><button class="iconbtn" id="cFlag" aria-label="Report, block or unmatch">⚑</button></div>
+    <div class="msgs" id="msgs"></div>
+    <form class="composer" id="cForm" autocomplete="off"><input id="cIn" maxlength="500" placeholder="Message ${p.n}…" aria-label="Message"><button aria-label="Send">➤</button></form></div>`;
+  const box=$('msgs');(data.chats[id]||[]).forEach(m=>box.appendChild(bubble(m)));box.scrollTop=box.scrollHeight;
+  $('back').onclick=renderMatches;$('cFlag').onclick=()=>openSafety(p,'match');$('cVid').onclick=()=>openVideo('match',p);
+  $('cForm').onsubmit=e=>{e.preventDefault();const i=$('cIn'),v=i.value.trim();if(!v)return;i.value='';chatSend(p,v)};
+}
+function chatPush(id,m){
+  (data.chats[id]=data.chats[id]||[]).push(m);saveData();
+  if(tab==='M'&&chatId===id){const box=$('msgs');if(box){const t=$('typing');box.insertBefore(bubble(m),t||null);box.scrollTop=box.scrollHeight}}
+}
+function chatSend(p,text){
+  chatPush(p.id,{f:'me',t:text});
+  const c=data.chats[p.id];
+  if(CONTACT.test(text)&&!c.some(m=>m.f==='sys'&&m.t.startsWith('🛡️')))chatPush(p.id,{f:'sys',t:'🛡️ Take your time before moving off VOW. Meet in public places and tell a friend where you’re going.'});
+  if(chatSend.busy===p.id)return;chatSend.busy=p.id;
+  setTimeout(()=>{
+    if(!data.matches.includes(p.id)){chatSend.busy=null;return}
+    if(chatId===p.id)showTyping(true);
+    setTimeout(()=>{chatSend.busy=null;showTyping(false);if(!data.matches.includes(p.id))return;
+      const n=(data.chats[p.id]||[]).filter(m=>m.f==='them').length;
+      chatPush(p.id,{f:'them',t:n<p.r.length?p.r[n]:GENERIC[n%GENERIC.length]});
+    },1000+Math.random()*1400);
+  },600);
+}
+
+/* =========================================================
+   SAFETY: report / block / unmatch
+   ========================================================= */
+function openSafety(p,ctx){
+  const who=hiddenFor(p)||(vc&&vc.locked&&vc.p===p)||(ctx==='spark'&&!sp?.revealed)||(ctx==='video'&&vc&&!vc.revealed&&vc.mode!=='match')?'this person':p.n;
+  openSheet(`<h2>Safety</h2><p>What would you like to do? ${who==='this person'?'They':p.n} won’t be told who reported them.</p>
+    <button class="opt danger" id="oR">⚑ Report ${esc(who)}</button>
+    <button class="opt" id="oB">⛔ Block ${esc(who)}</button>
+    ${ctx==='match'?`<button class="opt" id="oU">💔 Unmatch</button>`:''}
+    <button class="opt" data-close>Cancel</button>`,
+  s=>{s.querySelector('#oR').onclick=()=>openReport(p,who);s.querySelector('#oB').onclick=()=>{closeSheet();blockPerson(p,null)};
+    const u=s.querySelector('#oU');if(u)u.onclick=()=>{closeSheet();unmatch(p)}});
+}
+function openReport(p,who){
+  const R=['Fake profile or scam','Rude or sexual messages','Asked for money','Seems under 18','Harassment or threats','Something else'];
+  openSheet(`<h2>Report</h2><p>Why are you reporting ${esc(who)}?</p>
+    <div class="reasons">${R.map((r,i)=>`<label><input type="radio" name="rr" value="${r}" ${i?'':'checked'}>${r}</label>`).join('')}</div>
+    <button class="cta" id="rSend">Report and block</button><button class="opt" data-close>Cancel</button>`,
+  s=>s.querySelector('#rSend').onclick=()=>{const v=s.querySelector('input[name=rr]:checked').value;closeSheet();blockPerson(p,v)});
+}
+function blockPerson(p,reason){
+  if(!data.blocked.includes(p.id))data.blocked.push(p.id);
+  if(reason)data.reports.push({id:p.id,reason,at:Date.now()});
+  data.matches=data.matches.filter(x=>x!==p.id);delete data.chats[p.id];
+  saveData();updateCount();
+  const wasSpark=sp&&sp.p&&sp.p.id===p.id;
+  if(wasSpark)stopSpark();
+  if(vc&&vc.p&&vc.p.id===p.id){if(vc.mode==='random'){vSearch()}else{endVideo()}}
+  deck=deck.filter(x=>x.id!==p.id);if(idx>deck.length)idx=deck.length;
+  toast(reason?'Thanks for reporting. They’re blocked and our team will review it.':'Blocked. You won’t see each other again.');
+  if(tab==='M')renderMatches();else if(tab==='S')renderSpark();else if(tab==='D')renderDiscover();
+}
+function unmatch(p){data.matches=data.matches.filter(x=>x!==p.id);delete data.chats[p.id];saveData();updateCount();toast('Unmatched.');renderMatches()}
+
+/* =========================================================
+   PROFILE
+   ========================================================= */
+function renderProfile(){
+  const p=me.profile;
+  main.innerHTML=`<div class='list'><div class='pcard'><img class='ph' src='${p.photos[0]}' alt='Your main photo'>
+  ${p.photos.length>1?`<div class='pgal'>${p.photos.slice(1).map(x=>`<img src='${x}' alt=''>`).join('')}</div>`:''}
+  <div class='info'><h2>${esc(me.name)}, ${me.age}</h2><div class='sub'>${esc(p.city)}${p.job?' · '+esc(p.job):''}</div>
+  <div class='stats'><div><b>${data.matches.length}</b>Matches</div><div><b>${data.sparks}</b>Sparks</div><div><b>${data.blocked.length}</b>Blocked</div></div>
+  <div class='intent'><b>Ready to marry</b>${esc(p.when)}. ${esc(p.kids)}. Sexual orientation: ${esc(p.orient||'')}. Interested in: ${esc(p.show)}.</div>
+  <div class='bio'>${esc(p.bio)}</div>
+  ${p.promptAns?`<div class='qcard' style='margin:10px 0'><b>${esc(p.prompt)}</b>${esc(p.promptAns)}</div>`:''}
+  <div class='facts'>${[['🎓',p.edu],['🗣️',(p.langs||[]).join(', ')],['🕌',p.religion+(p.practice?' · '+p.practice:'')],['🚭','Smoking: '+p.smoke],['🥤','Drinking: '+p.drink],['🌗',p.persona],['💌','Love language: '+p.love],['🏡','Live: '+p.home]].map(([i,t])=>`<span>${i} ${esc(t||'')}</span>`).join('')}</div>
+  <div class='intent'><b>What attracts me</b>${(p.attracts||[]).map(esc).join(', ')}</div>
+  <div class='intent'><b>What makes me attractive</b>${(p.self||[]).map(esc).join(', ')}</div>
+  <div class='intent'><b>Dream first date</b>${esc(p.date||'')}</div>
+  <div class='tags'>${[...p.values,...p.hobbies].map(t=>`<span>${esc(t)}</span>`).join('')}</div>
+  <div class='intent'><b>Looking for ${p.show==='Women'?'a woman':p.show==='Men'?'a man':'a partner'} aged ${esc(p.ageMin)}–${esc(p.ageMax)}</b>${(p.wants||[]).map(esc).join(', ')}. Faith: ${esc(p.faith||'')}.${p.partnerNote?' “'+esc(p.partnerNote)+'”':''}</div>
+  ${isGold()?`<div class='goldcard'><b>✦ VOW Gold</b>${esc(data.gold.plan)} plan · active</div><button class='opt' id='gCancel'>Cancel Gold (demo)</button>`:`<button class='goldbar' id='gbar'>✦ <b>Upgrade to VOW Gold</b> · see everyone clearly</button>`}
+  <button class='cta' id='editP'>Edit profile</button>
+  ${data.blocked.length?`<button class='opt' id='unb'>Unblock everyone (${data.blocked.length})</button>`:''}
+  <button class='opt danger' id='delA'>Delete my account</button></div></div></div>`;
+  $('editP').onclick=()=>startSetup(true);
+  if($('gbar'))$('gbar').onclick=()=>openGold();
+  if($('gCancel'))$('gCancel').onclick=()=>{data.gold=null;saveData();updateGoldUI();toast('Gold cancelled.');renderProfile()};
+  if($('unb'))$('unb').onclick=()=>{data.blocked=[];saveData();buildDeck();toast('Everyone unblocked.');renderProfile()};
+  $('delA').onclick=()=>openSheet(`<h2>Delete account?</h2><p>This permanently removes your profile, photos, matches and chats. It can’t be undone.</p>
+    <div class="row2"><button class="ghost" data-close>Cancel</button><button class="cta" id="delY" style="background:#FF8FA3">Delete</button></div>`,
+    s=>s.querySelector('#delY').onclick=()=>{
+      store.saveUsers(store.users().filter(u=>u.email!==me.email));
+      try{localStorage.removeItem('vow_data_'+me.email)}catch(e){}
+      closeSheet();logout('signup');toast('Your account was deleted.')});
+}
+
+/* =========================================================
+   ACCOUNT: sign up / log in
+   ========================================================= */
+const store={
+  users(){try{return JSON.parse(localStorage.getItem('vow_users')||'[]')}catch(e){return []}},
+  saveUsers(u){try{localStorage.setItem('vow_users',JSON.stringify(u))}catch(e){}},
+  session(){try{return localStorage.getItem('vow_session')}catch(e){return null}},
+  setSession(v){try{v?localStorage.setItem('vow_session',v):localStorage.removeItem('vow_session')}catch(e){}}
+};
+async function hash(s){
+  try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('vow:'+s));
+    return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+  catch(e){return btoa(unescape(encodeURIComponent('vow:'+s)))}
+}
+let mode='signup';
+const fieldHTML=(id,label,type,extra='')=>`<div class="field"><label for="${id}">${label}</label><input id="${id}" type="${type}" ${extra}><div class="err" id="e_${id}" aria-live="polite"></div></div>`;
+const pwHTML=auto=>`<div class="field"><label for="pw">Password</label><div class="pw"><input id="pw" type="password" autocomplete="${auto}"><button type="button" id="eye">Show</button></div><div class="err" id="e_pw" aria-live="polite"></div></div>`;
+function renderAuth(){
+  const s=mode==='signup';
+  $('authBody').innerHTML=`
+  <div class="seg" role="tablist">
+    <button type="button" role="tab" data-m="signup" aria-selected="${s}">Create account</button>
+    <button type="button" role="tab" data-m="login" aria-selected="${!s}">Log in</button>
+  </div>
+  <form id="authForm" novalidate>
+    ${s?fieldHTML('nm','First name','text','autocomplete="given-name"'):''}
+    ${fieldHTML('em','Email','email','autocomplete="email" inputmode="email"')}
+    ${pwHTML(s?'new-password':'current-password')}
+    ${s?`
+    <div class="field"><span class="lab" id="gl">I am</span>
+      <div class="choice" role="radiogroup" aria-labelledby="gl">
+        <label><input type="radio" name="g" value="man"><span>A man</span></label>
+        <label><input type="radio" name="g" value="woman"><span>A woman</span></label>
+      </div><div class="err" id="e_g" aria-live="polite"></div></div>
+    ${fieldHTML('ag','Age','number','min="18" max="99" inputmode="numeric"')}
+    <label class="check"><input type="checkbox" id="intent"><span>I’m 18 or older and looking for a serious relationship that can lead to marriage. I’ll be respectful in live chats.</span></label>
+    <div class="err" id="e_intent" aria-live="polite"></div>`:''}
+    <div class="err" id="e_form" aria-live="polite"></div>
+    <button class="cta" type="submit">${s?'Create account':'Log in'}</button>
+  </form>`;
+  document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;renderAuth()});
+  $('eye').onclick=()=>{const i=$('pw'),h=i.type==='password';i.type=h?'text':'password';$('eye').textContent=h?'Hide':'Show'};
+  $('authForm').onsubmit=submitAuth;
+}
+function setErr(id,msg){
+  const e=$('e_'+id);if(e)e.textContent=msg||'';
+  const inp=$(id);if(inp)inp.setAttribute('aria-invalid',msg?'true':'false');
+}
+async function submitAuth(ev){
+  ev.preventDefault();
+  const s=mode==='signup',email=$('em').value.trim().toLowerCase(),pw=$('pw').value;
+  ['nm','em','pw','g','ag','intent','form'].forEach(i=>setErr(i,''));
+  let ok=true;const bad=(id,m)=>{setErr(id,m);ok=false};
+  if(s){
+    const nm=$('nm').value.trim(),ag=parseInt($('ag').value,10),g=document.querySelector('input[name=g]:checked');
+    if(nm.length<2)bad('nm','Enter your first name.');
+    if(!/^\S+@\S+\.\S+$/.test(email))bad('em','Enter a valid email address.');
+    if(pw.length<8)bad('pw','Use at least 8 characters.');
+    if(!g)bad('g','Choose one option.');
+    if(!(ag>=18&&ag<=99))bad('ag','You must be 18 or older to join.');
+    if(!$('intent').checked)bad('intent','Please confirm to continue.');
+    if(!ok)return;
+    const users=store.users();
+    if(users.some(u=>u.email===email)){setErr('em','This email already has an account. Log in instead.');return}
+    const user={name:nm,email,age:ag,gender:g.value,pw:await hash(pw)};
+    users.push(user);store.saveUsers(users);store.setSession(email);enter(user);
+  }else{
+    if(!email)bad('em','Enter your email.');
+    if(!pw)bad('pw','Enter your password.');
+    if(!ok)return;
+    const user=store.users().find(u=>u.email===email);
+    if(!user||user.pw!==await hash(pw)){setErr('form','Email or password is incorrect.');return}
+    store.setSession(email);enter(user);
+  }
+}
+function enter(user){
+  me=user;$('auth').hidden=true;
+  if(!user.profile||!user.profile.wants||!user.profile.orient||!user.profile.attracts||!user.profile.religion){startSetup(false);return}
+  $('setup').hidden=true;$('app').hidden=false;
+  $('hi').textContent='Hi, '+user.name;
+  stopSpark();loadData();buildDeck();updateCount();updateGoldUI();setTab('D');
+}
+function logout(m){if(vc)endVideo();stopSpark();closeSheet();store.setSession(null);me=null;$('app').hidden=true;$('setup').hidden=true;$('auth').hidden=false;mode=m||'login';renderAuth()}
+$('logout').onclick=()=>logout();
+
+/* =========================================================
+   PROFILE SETUP (7 steps)
+   ========================================================= */
+let draft=null,step=0,editing=false;
+const LAST=6;
+const HOBBIES=['Cooking','Travel','Reading','Hiking','Fitness','Football','Swimming','Music','Photography','Gardening','Movies','Art','Volunteering','Gaming','Coffee','Surfing','Dancing','Fashion','Nature','Writing','Board games','Tech'];
+const VALUES=['Faith','Family','Honesty','Loyalty','Kindness','Ambition','Humor','Patience','Growth','Respect'];
+const TIMES=['Within 1 year','1–2 years','2–3 years','Not sure yet'];
+const KIDS=['Want children','Open to children','Don’t want children','Already have children'];
+const SHOW=['Women','Men','Everyone'];
+const ORIENT=['Straight','Gay / Lesbian','Bisexual','Prefer not to say'];
+const EDU=['High school','Vocational','Bachelor’s','Master’s','PhD','Other'];
+const LANGS=['Darija','Arabic','Amazigh','French','English','Spanish'];
+const RELIGION=['Muslim','Christian','Jewish','Spiritual','Not religious','Prefer not to say'];
+const PRACTICE=['Very practicing','Practicing','Not very practicing','Prefer not to say'];
+const SMOKE=['Never','Sometimes','Yes'];
+const DRINK=['Never','Socially','Prefer not to say'];
+const PERSONA=['Introvert','A bit of both','Extrovert'];
+const LOVE=['Kind words','Quality time','Gifts','Acts of service','Physical affection'];
+const ATTR_W=['Her smile','Her eyes','Kindness','Elegance','Intelligence','Confidence','Sense of humor','Modesty','Her voice','How she treats family','Ambition','Natural beauty'];
+const ATTR_M=['His smile','His eyes','Confidence','Kindness','Being a gentleman','Sense of humor','Intelligence','Ambition','Style','Height','A nice beard','How he treats his mother'];
+const ATTR_E=['A warm smile','Their eyes','Confidence','Kindness','Sense of humor','Intelligence','Ambition','Style','Their voice','How they treat family','Calm energy','Good manners'];
+const SELF=['My smile','My laugh','Loyalty','Patience','My cooking','Good listener','Calm energy','My ambition','My humor','Generosity'];
+const DATES=['Mint tea in the old medina','Sunset walk on the beach','Cooking dinner together','Museum and coffee','A hike in the Atlas','Family lunch, the traditional way'];
+const HOME=['Near my family','In a big city','By the sea','Abroad','Anywhere with my partner'];
+const PROMPTS=['The way to my heart is…','My family would describe me as…','A perfect weekend for us would be…','I’ll know it’s the one when…'];
+const WANT_E=['Respectful','Caring','Faithful','Ambitious','Funny','Educated','Family-oriented','Calm','Generous','Independent','Good listener','Adventurous'];
+const WANT_W=['Caring','Family-oriented','Faithful','Modest','Ambitious','Funny','Educated','Good cook','Independent','Calm','Elegant','Adventurous'];
+const WANT_M=['Respectful','Responsible','Faithful','Protective','Ambitious','Funny','Educated','Hardworking','Calm','Generous','Family-oriented','Good listener'];
+const FAITH=['Very important','Somewhat important','Not important'];
+const MAX={values:4,wants:6,attracts:5,self:3,hobbies:8};
+const RELIGIOUS=['Muslim','Christian','Jewish'];
+const attrList=()=>draft.show==='Women'?ATTR_W:draft.show==='Men'?ATTR_M:ATTR_E;
+const wantList=()=>draft.show==='Women'?WANT_W:draft.show==='Men'?WANT_M:WANT_E;
+const TITLES=[
+ ['Add your photos','Clear photos get far more matches. In Spark they stay blurred until you’ve talked a bit.'],
+ ['About you','The basics people want to know.'],
+ ['Faith and lifestyle','Be honest. It saves everyone time.'],
+ ['Hobbies and heart','What you love, and how you love.'],
+ ['What attracts you','What catches your eye, and what makes you shine.'],
+ ['Your ideal partner','Tell us who you hope to meet.'],
+ ['Your marriage goals','This helps us show you people who want the same.']];
+function stepTitle(){
+  const s=draft.show;
+  if(step===4)return s==='Women'?'What attracts you in a woman':s==='Men'?'What attracts you in a man':'What attracts you';
+  if(step===5)return s==='Women'?'The woman you’re looking for':s==='Men'?'The man you’re looking for':'The person you’re looking for';
+  return TITLES[step][0];
+}
+function readPhoto(file){return new Promise(res=>{const r=new FileReader();r.onerror=()=>res(null);r.onload=()=>{const im=new Image();im.onerror=()=>res(null);im.onload=()=>{const sc=Math.min(1,520/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.7))};im.src=r.result};r.readAsDataURL(file)})}
+function startSetup(edit){
+  editing=edit;step=0;stopSpark();
+  draft=Object.assign({photos:[],bio:'',city:'',job:'',edu:'',langs:[],orient:'',religion:'',practice:'',smoke:'',drink:'',persona:'',hobbies:[],values:[],love:'',attracts:[],self:[],date:'',
+    show:me.gender==='man'?'Women':'Men',ageMin:Math.max(18,me.age-6),ageMax:Math.min(99,me.age+8),wants:[],faith:'',partnerNote:'',when:'',kids:'',home:'',prompt:PROMPTS[0],promptAns:''},
+    me.profile?JSON.parse(JSON.stringify(me.profile)):{});
+  $('app').hidden=true;$('auth').hidden=true;$('setup').hidden=false;renderSetup();
+}
+const setStepErr=m=>{const e=$('e_step');if(e)e.textContent=m||''};
+function chipsHTML(key,opts,multi){
+  return `<div class='chips'>${opts.map(o=>{const on=multi?draft[key].includes(o):draft[key]===o;return `<button type='button' class='chip' data-k='${key}' data-m='${multi?1:0}' data-v='${o}' aria-pressed='${on}'>${o}</button>`}).join('')}</div>`;
+}
+const grp=(t,hint)=>`<span class='grp'>${t}${hint?` <small>${hint}</small>`:''}</span>`;
+function stepBody(){
+  if(step===0){
+    let h=`<div class='slots'>`;
+    for(let i=0;i<4;i++){const p=draft.photos[i];
+      h+=p?`<div class='slot'><img src='${p}' alt='Your photo ${i+1}'>${i===0?`<span class='main'>Main</span>`:''}<button type='button' class='x' data-rm='${i}' aria-label='Remove photo ${i+1}'>✕</button></div>`
+      :`<label class='slot'><input type='file' accept='image/*' multiple data-add='1'><span><b>+</b>${i===0?'Main photo':'Add photo'}</span></label>`}
+    return h+`</div>`;
+  }
+  if(step===1)return `<div class='field'><label for='bio'>About me</label><textarea id='bio' maxlength='300' placeholder='Who you are, what you value, what you’re looking for…'>${esc(draft.bio)}</textarea><div class='count2' id='bc'></div></div>
+    ${fieldHTML('ci','City','text','autocomplete="address-level2"')}${fieldHTML('jb','Job or study','text')}
+    ${grp('Education')}${chipsHTML('edu',EDU,0)}
+    ${grp('Languages I speak','pick all that apply')}${chipsHTML('langs',LANGS,1)}
+    ${grp('Sexual orientation')}${chipsHTML('orient',ORIENT,0)}`;
+  if(step===2)return `${grp('Religion')}${chipsHTML('religion',RELIGION,0)}
+    <div id='pracBox' ${RELIGIOUS.includes(draft.religion)?'':'hidden'}>${grp('How practicing are you?')}${chipsHTML('practice',PRACTICE,0)}</div>
+    ${grp('Smoking')}${chipsHTML('smoke',SMOKE,0)}
+    ${grp('Drinking')}${chipsHTML('drink',DRINK,0)}
+    ${grp('Personality')}${chipsHTML('persona',PERSONA,0)}`;
+  if(step===3)return `${grp('Hobbies','pick 3 to 8')}${chipsHTML('hobbies',HOBBIES,1)}
+    ${grp('What matters most to you','pick 2 to 4')}${chipsHTML('values',VALUES,1)}
+    ${grp('My love language','how you show and feel love')}${chipsHTML('love',LOVE,0)}`;
+  if(step===4){const s=draft.show,who=s==='Women'?'her':s==='Men'?'him':'them';
+    return `${grp(`What makes ${who} attractive to you`,'pick 3 to 5')}${chipsHTML('attracts',attrList(),1)}
+    ${grp('What makes <em>you</em> attractive','pick 1 to 3')}${chipsHTML('self',SELF,1)}
+    ${grp('Your dream first date')}${chipsHTML('date',DATES,0)}`}
+  if(step===5)return `${grp('Preferred age')}<div class='ages'><div class='field'><label for='a1'>From</label><input id='a1' type='number' min='18' max='99' inputmode='numeric'></div><div class='field'><label for='a2'>To</label><input id='a2' type='number' min='18' max='99' inputmode='numeric'></div></div>
+    ${grp(`Their character`,'pick 3 to 6')}${chipsHTML('wants',wantList(),1)}
+    ${grp('How important is faith in a partner?')}${chipsHTML('faith',FAITH,0)}
+    <div class='field' style='margin-top:14px'><label for='pn'>In your own words (optional)</label><textarea id='pn' maxlength='200' placeholder='Anything else that matters to you…'>${esc(draft.partnerNote)}</textarea></div>`;
+  return `${grp('I’m interested in')}${chipsHTML('show',SHOW,0)}
+    ${grp('I want to marry')}${chipsHTML('when',TIMES,0)}
+    ${grp('Children')}${chipsHTML('kids',KIDS,0)}
+    ${grp('After marriage, I’d like to live')}${chipsHTML('home',HOME,0)}
+    ${grp('Finish a sentence','optional, shows on your profile')}${chipsHTML('prompt',PROMPTS,0)}
+    <div class='field'><textarea id='pa' maxlength='150' style='min-height:80px' placeholder='Your answer…'>${esc(draft.promptAns)}</textarea></div>`;
+}
+function renderSetup(){
+  const first=step===0;
+  $('setup').innerHTML=`<h1>VOW</h1><div class='prog'><i style='width:${(step+1)/(LAST+1)*100}%'></i></div>
+  <p class='stepno'>Step ${step+1} of ${LAST+1}</p><h2 class='st'>${stepTitle()}</h2><p class='sub2'>${TITLES[step][1]}</p>
+  ${stepBody()}<div class='err' id='e_step' aria-live='polite'></div>
+  <div class='row2'><button type='button' class='ghost' id='sBack'>${first?(editing?'Cancel':'Log out'):'Back'}</button><button type='button' class='cta' id='sNext'>${step===LAST?(editing?'Save profile':'Finish'):'Next'}</button></div>`;
+  $('setup').scrollTop=0;
+  const S=$('setup');
+  S.querySelectorAll('input[data-add]').forEach(inp=>inp.onchange=async()=>{
+    setStepErr('');
+    for(const f of [...inp.files]){if(draft.photos.length>=4)break;const d=await readPhoto(f);if(d)draft.photos.push(d);else setStepErr('One file could not be read as an image.')}
+    const m=$('e_step').textContent;renderSetup();setStepErr(m);
+  });
+  S.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{draft.photos.splice(+b.dataset.rm,1);renderSetup()});
+  S.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{
+    const k=b.dataset.k,v=b.dataset.v;setStepErr('');
+    if(b.dataset.m==='1'){const a=draft[k],i=a.indexOf(v);
+      if(i>-1)a.splice(i,1);else{if(MAX[k]&&a.length>=MAX[k]){setStepErr(`You can pick up to ${MAX[k]}.`);return}a.push(v)}
+      b.setAttribute('aria-pressed',i===-1);return}
+    const before=draft.show;draft[k]=v;
+    if(k==='orient'){const opp=me.gender==='man'?'Women':'Men',same=me.gender==='man'?'Men':'Women';draft.show=v==='Straight'?opp:v==='Gay / Lesbian'?same:v==='Bisexual'?'Everyone':(draft.show||opp)}
+    if(draft.show!==before){draft.attracts=[];draft.wants=[]}
+    if(k==='religion'){$('pracBox').hidden=!RELIGIOUS.includes(v);if(!RELIGIOUS.includes(v))draft.practice=''}
+    S.querySelectorAll(`.chip[data-k='${k}']`).forEach(x=>x.setAttribute('aria-pressed',x===b));
+  });
+  if(step===1){
+    const bio=$('bio'),upd=()=>{draft.bio=bio.value;$('bc').textContent=bio.value.length+' / 300'};
+    bio.oninput=upd;upd();
+    $('ci').value=draft.city;$('jb').value=draft.job;
+    $('ci').oninput=e=>draft.city=e.target.value;$('jb').oninput=e=>draft.job=e.target.value;
+  }
+  if(step===5){
+    $('a1').value=draft.ageMin;$('a2').value=draft.ageMax;
+    $('a1').oninput=e=>draft.ageMin=e.target.value;$('a2').oninput=e=>draft.ageMax=e.target.value;
+    const pn=$('pn');pn.oninput=()=>draft.partnerNote=pn.value;
+  }
+  if(step===LAST){const pa=$('pa');pa.oninput=()=>draft.promptAns=pa.value}
+  $('sBack').onclick=()=>{
+    if(step>0){step--;renderSetup()}
+    else if(editing)enter(me);
+    else logout();
+  };
+  $('sNext').onclick=()=>{const m=validate();if(m){setStepErr(m);return}if(step<LAST){step++;renderSetup()}else finish()};
+}
+function validate(){
+  const d=draft;
+  if(step===0&&!d.photos.length)return 'Add at least one photo.';
+  if(step===1){if(d.bio.trim().length<30)return 'Write at least 30 characters about yourself.';if(d.city.trim().length<2)return 'Enter your city.';if(!d.edu)return 'Choose your education.';if(!d.langs.length)return 'Pick at least one language.';if(!d.orient)return 'Choose your sexual orientation.'}
+  if(step===2){if(!d.religion)return 'Choose your religion (or “Prefer not to say”).';if(RELIGIOUS.includes(d.religion)&&!d.practice)return 'Tell us how practicing you are.';if(!d.smoke)return 'Answer the smoking question.';if(!d.drink)return 'Answer the drinking question.';if(!d.persona)return 'Choose your personality.'}
+  if(step===3){if(d.hobbies.length<3)return 'Pick at least 3 hobbies.';if(d.values.length<2)return 'Pick at least 2 values.';if(!d.love)return 'Choose your love language.'}
+  if(step===4){if(d.attracts.length<3)return 'Pick at least 3 things that attract you.';if(!d.self.length)return 'Pick at least 1 thing that makes you attractive.';if(!d.date)return 'Choose your dream first date.'}
+  if(step===5){const a=parseInt(d.ageMin,10),b=parseInt(d.ageMax,10);if(!(a>=18&&b<=99&&a<=b))return 'Enter a valid age range (18 to 99).';if(d.wants.length<3)return 'Pick at least 3 qualities.';if(!d.faith)return 'Tell us how important faith is.'}
+  if(step===6){if(!d.show)return 'Choose who you are interested in.';if(!d.when)return 'Choose your marriage timeline.';if(!d.kids)return 'Choose your plans for children.';if(!d.home)return 'Choose where you’d like to live.'}
+  return '';
+}
+function finish(){
+  const users=store.users(),u=users.find(x=>x.email===me.email);
+  if(!u){setStepErr('Account not found. Please log in again.');return}
+  u.profile=draft;store.saveUsers(users);
+  const chk=store.users().find(x=>x.email===me.email);
+  if(!chk||!chk.profile){setStepErr('Your photos are too large to save here. Remove one and try again.');return}
+  enter(chk);
+}
+
+/* =========================================================
+   VOW GOLD membership
+   Demo only: real payments must use Apple / Google in-app purchase.
+   ========================================================= */
+const PLANS=[{id:'week',name:'1 week',price:'49 MAD',sub:'49 MAD / week'},{id:'month',name:'1 month',price:'99 MAD',sub:'99 MAD / month',best:true},{id:'half',name:'6 months',price:'399 MAD',sub:'66 MAD / month · save 33%'}];
+const isGold=()=>!!(data&&data.gold);
+const hiddenFor=p=>!!p&&!!p.id&&!isGold()&&data.via[p.id]==='video';
+const nm=p=>hiddenFor(p)||(vc&&vc.locked&&vc.p===p)?`someone, ${p.a}`:p.n;
+function updateGoldUI(){$('goldBadge').hidden=!isGold()}
+function openGold(){
+  let pick='month';
+  openSheet(`<div class="big">✦</div><h2 class="goldh">VOW Gold</h2><p>See who you’re really talking to.</p>
+    <ul class="perks"><li>👀 Clear video in every Spark call</li><li>🔓 See names and cities, not just age</li><li>💞 Unblur all your Spark matches</li><li>✦ Gold badge on your profile</li></ul>
+    <div class="plans">${PLANS.map(x=>`<button type="button" class="plan" data-plan="${x.id}" aria-pressed="${x.id===pick}">${x.best?'<i>Most popular</i>':''}<b>${x.name}</b><span>${x.price}</span><small>${x.sub}</small></button>`).join('')}</div>
+    <button class="cta goldcta" id="gBuy">Continue</button>
+    <p class="fine" style="margin-top:10px">Demo: no payment is taken. Auto-renews until cancelled.</p>
+    <button class="opt" data-close>Not now</button>`,
+  s=>{
+    s.querySelectorAll('.plan').forEach(b=>b.onclick=()=>{pick=b.dataset.plan;s.querySelectorAll('.plan').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+    s.querySelector('#gBuy').onclick=()=>{
+      data.gold={plan:PLANS.find(x=>x.id===pick).name,since:Date.now()};saveData();updateGoldUI();closeSheet();
+      toast('✦ Welcome to VOW Gold!');
+      if(vc&&vc.phase==='live'&&vc.locked){vc.locked=false;vc.blur=0;vc.revealed=true;vCap({f:'sys',t:`✨ Unblurred: this is ${vc.p.n}.`});vRender()}
+      if(!vc)setTab(tab);
+    };
+  });
+}
+initVideoUI();
+(function boot(){
+  const em=store.session(),user=em&&store.users().find(u=>u.email===em);
+  if(user)enter(user);else{$('auth').hidden=false;renderAuth()}
+})();
+</script>
+</body>
+</html>
